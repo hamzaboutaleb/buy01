@@ -1,5 +1,7 @@
 package com.buy01.user.model;
 
+import java.util.Locale;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -10,4 +12,8 @@ public record UserAccount(
         @Indexed(name = "users_email_unique", unique = true) String email,
         String passwordHash,
         UserRole role
-) {}
+) {
+    public static String normalizeEmail(String email) {
+        return email.toLowerCase(Locale.ROOT);
+    }
+}
