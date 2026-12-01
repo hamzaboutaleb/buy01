@@ -1,37 +1,48 @@
 package com.buy01.user.controller;
 
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
+import com.buy01.user.dto.LoginRequest;
+import com.buy01.user.dto.LoginResponse;
 import com.buy01.user.dto.RegistrationRequest;
 import com.buy01.user.dto.RegistrationResponse;
 import com.buy01.user.model.UserRole;
-import com.buy01.user.services.PasswordPolicy;
+import com.buy01.user.services.LoginService;
 import com.buy01.user.services.RegistrationService;
 
 import jakarta.validation.Valid;
 
 @RestController
-public class RegistrationController {
+@RequestMapping("/auth")
+public class AuthController {
 
     private final RegistrationService registration;
+    private final LoginService login;
 
-    RegistrationController(RegistrationService registration) {
+    AuthController(RegistrationService registration, LoginService login) {
         this.registration = registration;
+        this.login = login;
     }
 
-    @PostMapping("/auth/register")
+    @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     RegistrationResponse register(@Valid @RequestBody RegistrationRequest request) {
-        if (PasswordPolicy.exceedsBcryptLimit(request.password())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must be at most 72 UTF-8 bytes.");
-        }
-
         var account = registration.register(request.email(), request.password(), UserRole.valueOf(request.role()));
         return new RegistrationResponse(account.id(), account.email(), account.role());
+    }
+
+    @PostMapping("/login")
+    ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+        var token = login.login(request.email(), request.password());
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(new LoginResponse(token.value(), "Bearer", token.expiresIn()));
     }
 }
