@@ -1,7 +1,6 @@
 package com.buy01.user.controller;
 
 import org.springframework.http.CacheControl;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -27,7 +26,6 @@ public class LoginController {
         var token = login.login(request.email(), request.password());
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.noStore())
-                .header(HttpHeaders.PRAGMA, "no-cache")
                 .body(new LoginResponse(token.value(), "Bearer", token.expiresIn()));
     }
 }
