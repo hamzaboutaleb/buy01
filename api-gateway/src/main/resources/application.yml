@@ -14,6 +14,11 @@ spring:
               predicates:
                 - Path=/products
                 - Method=GET
+            - id: public-auth
+              uri: lb://user-service
+              predicates:
+                - Path=/auth/register,/auth/login
+                - Method=POST
 
 eureka:
   client:
