@@ -1,0 +1,24 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  mongodb:
+    uri: "${MONGODB_URI:mongodb://127.0.0.1:${MONGO_PORT:27017}/buy01_users?serverSelectionTimeoutMS=2000}"
+  data:
+    mongodb:
+      auto-index-creation: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+    fetch-registry: false
+  instance:
+    health-check-url-path: /actuator/health
+
+buy01:
+  jwt:
+    public-key-location: "${JWT_PUBLIC_KEY_LOCATION:}"
+    private-key-location: "${JWT_PRIVATE_KEY_LOCATION:}"
