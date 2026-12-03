@@ -16,3 +16,13 @@ JWT_PUBLIC_KEY_LOCATION="file:$key_dir/user-public.pem" \
 ```
 
 User Service signs tokens with the private key. Services that verify tokens need only the public key. Keep the private key out of source control and use a protected key source in deployed environments. Reuse the same development key pair across restarts if existing development tokens should remain valid.
+
+Start the API Gateway with the same public key so it can validate access tokens before routing protected requests.
+
+```bash
+cd api-gateway
+JWT_PUBLIC_KEY_LOCATION="file:$key_dir/user-public.pem" \
+./mvnw spring-boot:run
+```
+
+For authenticated requests, the Gateway removes any incoming `X-User-Id` and `X-Role` headers and sets them from the validated token. Keep User Service and other downstream services on a private network so clients cannot bypass the Gateway and forge these headers.
