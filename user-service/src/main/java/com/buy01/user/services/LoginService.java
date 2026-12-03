@@ -12,6 +12,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 
+import com.buy01.user.config.JwtProperties;
 import com.buy01.user.model.UserAccount;
 import com.buy01.user.repository.UserAccountRepository;
 
@@ -24,12 +25,14 @@ public class LoginService {
     private final UserAccountRepository accounts;
     private final PasswordEncoder passwordEncoder;
     private final JwtEncoder jwtEncoder;
+    private final JwtProperties jwt;
     private final String dummyPasswordHash;
 
-    LoginService(UserAccountRepository accounts, PasswordEncoder passwordEncoder, JwtEncoder jwtEncoder) {
+    LoginService(UserAccountRepository accounts, PasswordEncoder passwordEncoder, JwtEncoder jwtEncoder, JwtProperties jwt) {
         this.accounts = accounts;
         this.passwordEncoder = passwordEncoder;
         this.jwtEncoder = jwtEncoder;
+        this.jwt = jwt;
         this.dummyPasswordHash = passwordEncoder.encode(UUID.randomUUID().toString());
     }
 
@@ -55,8 +58,8 @@ public class LoginService {
     private AccessToken issueToken(UserAccount account) {
         Instant issuedAt = Instant.now();
         JwtClaimsSet claims = JwtClaimsSet.builder()
-                .issuer("buy01-user-service")
-                .audience(List.of("buy01-api"))
+                .issuer(jwt.issuer())
+                .audience(List.of(jwt.audience()))
                 .subject(account.id())
                 .claim("role", account.role().name())
                 .issuedAt(issuedAt)

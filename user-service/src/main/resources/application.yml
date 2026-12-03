@@ -20,5 +20,7 @@ eureka:
 
 buy01:
   jwt:
+    issuer: buy01-user-service
+    audience: buy01-api
     public-key-location: "${JWT_PUBLIC_KEY_LOCATION:}"
     private-key-location: "${JWT_PRIVATE_KEY_LOCATION:}"
