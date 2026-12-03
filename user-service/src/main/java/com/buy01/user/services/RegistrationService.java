@@ -9,16 +9,15 @@ import com.buy01.user.model.UserAccount;
 import com.buy01.user.model.UserRole;
 import com.buy01.user.repository.UserAccountRepository;
 
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public class RegistrationService {
 
     private final UserAccountRepository accounts;
     private final PasswordEncoder passwordEncoder;
-
-    RegistrationService(UserAccountRepository accounts, PasswordEncoder passwordEncoder) {
-        this.accounts = accounts;
-        this.passwordEncoder = passwordEncoder;
-    }
 
     public RegisteredAccount register(String email, String password, UserRole role) {
         if (PasswordPolicy.exceedsBcryptLimit(password)) {

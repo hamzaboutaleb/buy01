@@ -18,18 +18,16 @@ import com.buy01.user.services.LoginService;
 import com.buy01.user.services.RegistrationService;
 
 import jakarta.validation.Valid;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/auth")
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public class AuthController {
 
     private final RegistrationService registration;
     private final LoginService login;
-
-    AuthController(RegistrationService registration, LoginService login) {
-        this.registration = registration;
-        this.login = login;
-    }
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)

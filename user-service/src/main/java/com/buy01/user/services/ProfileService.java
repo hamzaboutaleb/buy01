@@ -7,14 +7,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public class ProfileService {
 
     private final UserAccountRepository accounts;
-
-    ProfileService(UserAccountRepository accounts) {
-        this.accounts = accounts;
-    }
 
     public ProfileResponse getProfile(String accountId) {
         var account = accounts.findById(accountId)
