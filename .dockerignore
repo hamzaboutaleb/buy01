@@ -1,0 +1,12 @@
+.git
+.vscode
+.idea
+**/target
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+secrets
+.env
+*.pem
+*.key

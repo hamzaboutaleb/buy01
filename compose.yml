@@ -1,9 +1,20 @@
-# Local development infrastructure.
+x-app-healthcheck: &app-healthcheck
+  test:
+    - CMD-SHELL
+    - >-
+      bash -c 'exec 3<>/dev/tcp/127.0.0.1/$$SERVER_PORT &&
+      printf "GET /actuator/health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3 &&
+      IFS=" " read -r protocol status remainder <&3 &&
+      test "$$status" = 200'
+  interval: 10s
+  timeout: 3s
+  retries: 12
+  start_period: 30s
+
 services:
   mongodb:
     image: mongo:8.0
-    ports:
-      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    restart: unless-stopped
     volumes:
       - mongodb-data:/data/db
     healthcheck:
@@ -11,6 +22,108 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    networks:
+      - backend
+
+  discovery-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_MODULE: discovery-service
+    image: buy01/discovery-service:local
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: "8761"
+    healthcheck: *app-healthcheck
+    networks:
+      - backend
+
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_MODULE: user-service
+    image: buy01/user-service:local
+    restart: unless-stopped
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      SERVER_PORT: "8081"
+      MONGODB_URI: mongodb://mongodb:27017/buy01_users?serverSelectionTimeoutMS=5000
+      EUREKA_SERVER_URL: http://discovery-service:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      JWT_PRIVATE_KEY_LOCATION: file:/run/secrets/jwt-private-key
+      JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public-key
+    secrets:
+      - jwt-private-key
+      - jwt-public-key
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      discovery-service:
+        condition: service_healthy
+    healthcheck: *app-healthcheck
+    networks:
+      - backend
+
+  product-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_MODULE: product-service
+    image: buy01/product-service:local
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: "8082"
+      EUREKA_SERVER_URL: http://discovery-service:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+    depends_on:
+      discovery-service:
+        condition: service_healthy
+    healthcheck: *app-healthcheck
+    networks:
+      - backend
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_MODULE: api-gateway
+    image: buy01/api-gateway:local
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: "8080"
+      EUREKA_SERVER_URL: http://discovery-service:8761/eureka/
+      JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public-key
+    secrets:
+      - jwt-public-key
+    ports:
+      - "${GATEWAY_BIND_ADDRESS:-127.0.0.1}:${GATEWAY_PORT:-8080}:8080"
+    depends_on:
+      discovery-service:
+        condition: service_healthy
+      user-service:
+        condition: service_healthy
+      product-service:
+        condition: service_healthy
+    healthcheck: *app-healthcheck
+    networks:
+      - edge
+      - backend
+
+networks:
+  edge:
+  backend:
+    internal: true
 
 volumes:
   mongodb-data:
+
+secrets:
+  jwt-private-key:
+    file: ${JWT_PRIVATE_KEY_FILE:-./secrets/user-private.pem}
+  jwt-public-key:
+    file: ${JWT_PUBLIC_KEY_FILE:-./secrets/user-public.pem}
