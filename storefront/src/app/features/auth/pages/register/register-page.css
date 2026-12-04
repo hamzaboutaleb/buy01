@@ -1,0 +1,36 @@
+@reference "../../../../../styles.css";
+
+.roles {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.roles__option {
+  @apply grid cursor-pointer items-center gap-x-2 gap-y-1 rounded-xl p-3 text-sm font-semibold;
+  grid-template-columns: 16px 1fr;
+  border: 1px solid #bdcce0;
+}
+
+.roles__option:hover,
+.roles__option:has(:checked) {
+  border-color: var(--blue);
+  background: #f0f5ff;
+}
+
+.roles__option input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+}
+
+.roles__detail {
+  grid-column: 2;
+  color: #56667e;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+@media (max-width: 380px) {
+  .roles__detail {
+    grid-column: 1 / -1;
+  }
+}

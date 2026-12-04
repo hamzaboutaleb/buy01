@@ -1,0 +1,48 @@
+@reference "../../../../styles.css";
+.auth__subtitle {
+  margin: 8px 0 32px;
+  color: #56667e;
+  font-size: 15px;
+}
+
+.auth__form {
+  @apply grid gap-5;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.auth__submit {
+  height: 48px;
+  border-radius: 10px;
+  margin-top: 4px;
+  background: var(--blue);
+  color: white;
+  font-weight: 600;
+}
+
+.auth__submit:enabled:hover {
+  background: #163e9b;
+}
+
+.auth__submit:disabled {
+  opacity: 0.7;
+}
+
+.auth__error {
+  color: #a33022;
+  font-size: 14px;
+}
+
+.auth__error:empty {
+  display: none;
+}
+
+.auth__switch {
+  margin-top: 20px;
+  text-align: center;
+  color: #56667e;
+  font-size: 14px;
+}
+.auth__switch a {
+  color: var(--blue);
+  font-weight: 600;
+}

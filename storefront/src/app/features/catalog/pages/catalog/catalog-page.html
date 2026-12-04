@@ -1,0 +1,27 @@
+<main class="catalog">
+  <header class="catalog__header">
+    <span translate="no">Souqna</span>
+    @if (session.signedIn()) {
+      <button type="button" (click)="session.clear()">Sign out</button>
+    } @else {
+      <a routerLink="/login">Sign in</a>
+    }
+  </header>
+  <h1 class="catalog__title">Products</h1>
+  <div class="catalog__status" aria-live="polite">
+    @switch (count()) {
+      @case (undefined) {
+        <p>Loading products…</p>
+      }
+      @case (null) {
+        <p>Could not load products. Please try again later.</p>
+      }
+      @case (0) {
+        <p>No products to display.</p>
+      }
+      @default {
+        <p>Products available: {{ count() }}</p>
+      }
+    }
+  </div>
+</main>

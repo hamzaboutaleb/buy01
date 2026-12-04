@@ -1,3 +1,20 @@
+@import 'tailwindcss';
+
 body {
-  background-color: #f6f7f9;
+  @apply antialiased;
+  background: #f7f4ee;
+  color: #1f1b16;
+}
+
+:focus-visible {
+  outline: 2px solid #31563a;
+  outline-offset: 4px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button:enabled {
+  cursor: pointer;
 }

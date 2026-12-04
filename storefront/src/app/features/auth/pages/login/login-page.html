@@ -1,0 +1,20 @@
+<app-auth-layout heading="Sign in">
+  <p class="auth__subtitle" role="status">
+    {{
+      registeredEmail
+        ? 'Account created. Sign in to continue.'
+        : 'Use your Souqna account to continue'
+    }}
+  </p>
+  <form class="auth__form" [formGroup]="form" (ngSubmit)="submit()">
+    <app-credentials
+      [emailControl]="form.controls.email"
+      [passwordControl]="form.controls.password"
+    />
+    <button class="auth__submit" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Signing in…' : 'Sign in' }}
+    </button>
+    <p class="auth__error" role="status">{{ error() }}</p>
+  </form>
+  <p class="auth__switch">New to Souqna? <a routerLink="/register">Create an account</a></p>
+</app-auth-layout>

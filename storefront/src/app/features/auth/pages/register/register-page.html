@@ -1,0 +1,28 @@
+<app-auth-layout heading="Create an account">
+  <p class="auth__subtitle">Choose how you’ll use Souqna</p>
+  <form class="auth__form" [formGroup]="form" (ngSubmit)="submit()">
+    <fieldset class="roles">
+      <legend class="sr-only">Account type</legend>
+      <label class="roles__option">
+        <input type="radio" formControlName="role" name="role" value="CLIENT" />
+        Client
+        <span class="roles__detail">Shop products</span>
+      </label>
+      <label class="roles__option">
+        <input type="radio" formControlName="role" name="role" value="SELLER" />
+        Seller
+        <span class="roles__detail">List products</span>
+      </label>
+    </fieldset>
+    <app-credentials
+      [emailControl]="form.controls.email"
+      [passwordControl]="form.controls.password"
+      [registering]="true"
+    />
+    <button class="auth__submit" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Creating account…' : 'Create account' }}
+    </button>
+    <p class="auth__error" role="status">{{ error() }}</p>
+  </form>
+  <p class="auth__switch">Already have an account? <a routerLink="/login">Sign in</a></p>
+</app-auth-layout>

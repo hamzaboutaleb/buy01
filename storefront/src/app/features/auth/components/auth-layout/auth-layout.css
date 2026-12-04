@@ -1,0 +1,75 @@
+@reference "../../../../../styles.css";
+
+.auth {
+  --blue: #214fbc;
+  @apply grid min-h-dvh;
+  grid-template-rows: auto 1fr;
+  background: #e9f5fc url('./market.svg') center bottom / 100% auto no-repeat;
+  color: #182d50;
+  padding: 24px 5vw 100px;
+}
+
+.auth :focus-visible {
+  outline-color: var(--blue);
+}
+
+.auth__nav,
+.auth__brand,
+.auth__back {
+  @apply flex items-center gap-2;
+}
+
+.auth__nav {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.auth__brand {
+  color: var(--blue);
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.auth__back {
+  @apply text-sm font-medium;
+}
+
+.auth__panel {
+  width: min(100%, 440px);
+  margin: auto;
+  padding: 40px;
+  border-radius: 24px;
+  background: white;
+  box-shadow:
+    0 12px 48px #19386014,
+    0 2px 6px #1938600a;
+}
+
+.auth__title {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -1px;
+}
+
+@media (max-width: 640px) {
+  .auth {
+    padding: 16px 16px 140px;
+    background-size: auto 340px;
+    background-position: left bottom;
+  }
+
+  .auth__title {
+    font-size: 30px;
+  }
+
+  .auth__brand {
+    font-size: 22px;
+  }
+
+  .auth__panel {
+    padding: 32px 24px;
+  }
+}
+
