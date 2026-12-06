@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250">
+  <defs>
+    <pattern id="weave" width="14" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#e4af5f" d="M0 0h14v12H0z"/>
+      <path stroke="#ae6d32" fill="none" stroke-width="2" d="m0 0 7 5 7-5M0 6l7 5 7-5"/>
+      <path stroke="#ffe2a0" stroke-width="2" d="m1 2 5 4m2 6 5-4"/>
+    </pattern>
+  </defs>
+  <ellipse cx="159" cy="204" rx="84" ry="10" fill="#395f55" opacity=".15"/>
+  <path d="M123 100c0-88 76-88 76 0" fill="none" stroke="#79412a" stroke-width="9"/>
+  <ellipse cx="150" cy="94" rx="100" ry="15" fill="#885430"/>
+  <path fill="url(#weave)" d="M50 94q100 24 200 0l-32 98q-68 28-136 0Z"/>
+  <path fill="#8e491d" opacity=".3" d="m217 101 33-7-32 98q-17 8-42 10Z"/>
+  <path stroke="#edbc71" stroke-width="8" stroke-linecap="round" fill="none" d="M50 94q100 24 200 0"/>
+  <path d="M108 131c0-110 84-110 84 0" fill="none" stroke="#a6552c" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#ffdc8e"><circle cx="108" cy="129" r="2"/><circle cx="192" cy="129" r="2"/></g>
+</svg>

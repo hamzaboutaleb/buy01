@@ -1,17 +1,144 @@
 @reference "../../../../../styles.css";
 
 .catalog {
-  @apply mx-auto max-w-6xl px-6;
+  --blue: #214fbc;
+  @apply min-h-dvh bg-white;
+  color: #182d50;
+}
+
+.catalog :focus-visible {
+  outline-color: var(--blue);
 }
 
 .catalog__header {
-  @apply flex h-16 items-center justify-between border-b border-stone-300 font-medium;
+  border-bottom: 1px solid #e5ebf2;
 }
 
-.catalog__title {
-  @apply mt-12 mb-6 text-4xl font-medium;
+.catalog__nav,
+.catalog__main {
+  width: min(90%, 1200px);
+  margin-inline: auto;
 }
 
-.catalog__status {
-  @apply rounded-xl bg-white p-8 text-stone-700;
+.catalog__nav {
+  @apply flex items-center gap-4 py-4 text-sm font-semibold sm:gap-7;
+}
+
+.catalog__brand {
+  @apply mr-auto flex items-center gap-2;
+  color: var(--blue);
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.catalog__register {
+  @apply rounded-xl px-4 py-3 text-white;
+  background: var(--blue);
+}
+
+.catalog__register:hover {
+  background: #173d99;
+  text-decoration: none;
+}
+
+.catalog__main {
+  @apply pt-6 pb-16;
+}
+
+.catalog__banner {
+  @apply flex flex-col justify-center rounded-3xl;
+  min-height: clamp(210px, 22vw, 280px);
+  padding: 4%;
+  background:
+    linear-gradient(90deg, #e9f5fc 36%, transparent 61%),
+    url('../../../../shared/assets/market.svg') right bottom / 66% auto no-repeat #e9f5fc;
+}
+
+.catalog__banner h1 {
+  font-size: clamp(32px, 4.4vw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.catalog__banner p {
+  @apply mt-3 max-w-[40%] text-base;
+}
+
+.catalog__heading {
+  @apply mt-9 mb-5 flex flex-wrap items-center justify-between gap-2;
+}
+
+.catalog__heading h2 {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl;
+}
+
+.catalog__heading span,
+.product__seller {
+  @apply text-sm;
+  color: #546782;
+}
+
+.catalog__grid {
+  @apply grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4;
+}
+
+.product__image {
+  @apply aspect-[6/5] rounded-2xl;
+  background: center / contain no-repeat;
+}
+
+.product__image--vase {
+  background-color: #fbe9db;
+  background-image: url('./art/vase.svg');
+}
+
+.product__image--basket {
+  background-color: #e7f1ee;
+  background-image: url('./art/basket.svg');
+}
+
+.product__image--slippers {
+  background-color: #e9effc;
+  background-image: url('./art/slippers.svg');
+}
+
+.product__image--cushion {
+  background-color: #f7efdc;
+  background-image: url('./art/cushion.svg');
+}
+
+.product__name {
+  @apply mt-3 font-semibold;
+}
+
+.product__seller {
+  @apply mt-1;
+}
+
+.product__price {
+  @apply mt-2 font-bold;
+  color: var(--blue);
+}
+
+@media (max-width: 640px) {
+  .catalog__nav {
+    @apply gap-3 text-xs;
+  }
+
+  .catalog__register {
+    @apply px-3;
+  }
+
+  .catalog__banner {
+    padding: 24px 20px 36vw;
+    background:
+      linear-gradient(#e9f5fc 30%, transparent 65%),
+      url('../../../../shared/assets/market.svg') center bottom / 100% auto no-repeat #e9f5fc;
+  }
+
+  .catalog__banner p {
+    @apply mt-2 max-w-full text-sm;
+  }
 }

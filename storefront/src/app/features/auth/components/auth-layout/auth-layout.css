@@ -4,7 +4,7 @@
   --blue: #214fbc;
   @apply grid min-h-dvh;
   grid-template-rows: auto 1fr;
-  background: #e9f5fc url('./market.svg') center bottom / 100% auto no-repeat;
+  background: #e9f5fc url('../../../../shared/assets/market.svg') center bottom / 100% auto no-repeat;
   color: #182d50;
   padding: 24px 5vw 100px;
 }

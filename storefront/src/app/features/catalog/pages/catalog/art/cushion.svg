@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250">
+  <defs>
+    <pattern id="rug" width="64" height="80" x="22" y="5" patternUnits="userSpaceOnUse">
+      <path fill="#bb4336" d="M0 0h64v80H0z"/>
+      <path d="M0 0 32 40 0 80-32 40ZM64 0 96 40 64 80 32 40Z" fill="#e56b48" stroke="#ffe1ac" stroke-width="5"/>
+      <path fill="#253f56" d="m32 9 12 16-12 15-12-15Zm0 36 10 12-10 12-10-12Z"/>
+      <path stroke="#fff1d6" stroke-width="3" d="m26 25 6-8 6 8-6 7Z"/>
+    </pattern>
+  </defs>
+  <ellipse cx="157" cy="207" rx="101" ry="10" fill="#946140" opacity=".19"/>
+  <g transform="rotate(-9 150 125)">
+    <path fill="url(#rug)" stroke="#9f3929" stroke-width="3" d="M58 44q92 12 184 0-9 28 0 81-9 51 0 81-92-12-184 0 9-30 0-81 9-53 0-81"/>
+    <path fill="#712f24" opacity=".28" d="M242 44q-9 28 0 81-9 51 0 81-92-12-184 0l22-22q138 14 142-37Z"/>
+    <g fill="#e7ad58">
+      <circle cx="55" cy="41" r="8"/><circle cx="245" cy="41" r="8"/>
+      <circle cx="55" cy="209" r="8"/><circle cx="245" cy="209" r="8"/>
+    </g>
+  </g>
+</svg>

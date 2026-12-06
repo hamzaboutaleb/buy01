@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250">
+  <defs>
+    <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path fill="#2659ad" d="M20 0 25 13 40 20 25 27 20 40 14 27 0 20 14 13Z"/>
+      <path fill="#fff7ea" d="m20 11 5 9-5 9-5-9Z"/>
+      <circle r="6" fill="#5194c5"/>
+    </pattern>
+    <path id="body" d="M115 40h70q-20 41 9 60c42 26 25 77-3 95v10q-41 10-82 0v-10c-28-18-45-69-3-95q29-19 9-60"/>
+    <clipPath id="clip"><use href="#body"/></clipPath>
+  </defs>
+  <ellipse cx="159" cy="206" rx="67" ry="9" fill="#c28b72" opacity=".35"/>
+  <use href="#body" fill="#fffaf1"/>
+  <g clip-path="url(#clip)">
+    <path fill="url(#tile)" d="M80 118h140v60H80zM110 50h80v40h-80z"/>
+    <path stroke="#174e9b" stroke-width="7" fill="none" d="M80 107q70 16 140 0M80 178q70 17 140 0M100 199q50 10 100 0M100 89q50 10 100 0"/>
+    <path fill="#152b65" opacity=".18" d="M155 40h65v180H110v-12q107-19 56-108Z"/>
+  </g>
+  <ellipse cx="150" cy="40" rx="34" ry="6" fill="#153267" stroke="#3573c3" stroke-width="5"/>
+</svg>

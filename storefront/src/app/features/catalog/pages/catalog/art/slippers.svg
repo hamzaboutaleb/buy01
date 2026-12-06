@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250">
+  <defs>
+    <g id="shoe">
+      <path fill="#86471f" d="M0-87Q-48-38-37 10l8 56q4 27 30 27t29-28l8-55Q48-38 0-87"/>
+      <path fill="#ffdda5" d="M0-87Q-48-38-37 8l9 54q4 26 29 26t28-26l8-54Q48-38 0-87"/>
+      <path fill="#e4a758" d="M-26 14q0 63 26 63t26-63Z"/>
+      <path fill="#eda325" d="M0-88Q-48-38-37 10l6 32Q0 9 31 42l6-32Q48-38 0-88"/>
+      <path fill="#ffbf42" d="M0-88Q-48-38-37 10l6 32Q-18 26 0 26Z"/>
+      <path fill="none" stroke="#b76520" stroke-width="2" d="M0-78V23M-31 36Q0 4 31 36"/>
+      <path fill="none" stroke="#fff1b4" stroke-dasharray="3 3" stroke-width="2" d="M-31 31Q0-1 31 31M-4-65V20"/>
+    </g>
+  </defs>
+  <g transform="translate(150 125) rotate(26)">
+    <use href="#shoe" x="-43" y="6" transform="rotate(-5)"/>
+    <use href="#shoe" x="43" y="-6" transform="rotate(5)"/>
+  </g>
+</svg>
