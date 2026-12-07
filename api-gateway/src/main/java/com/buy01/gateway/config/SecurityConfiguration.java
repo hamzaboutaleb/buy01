@@ -13,6 +13,7 @@ import org.springframework.core.convert.converter.Converter;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.converter.RsaKeyConverters;
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;
@@ -23,10 +24,12 @@ import org.springframework.security.oauth2.jwt.JwtClaimValidator;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder;
 import org.springframework.security.oauth2.jwt.ReactiveJwtDecoder;
+import org.springframework.security.oauth2.server.resource.authentication.ReactiveJwtAuthenticationConverter;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(JwtProperties.class)
@@ -52,12 +55,22 @@ class SecurityConfiguration {
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
                         .pathMatchers(HttpMethod.GET, "/products").permitAll()
+                        .pathMatchers(HttpMethod.GET, "/media/images/{id}").permitAll()
+                        .pathMatchers(HttpMethod.POST, "/media/images").hasRole("SELLER")
+                        .pathMatchers(HttpMethod.DELETE, "/media/images/{id}").hasRole("SELLER")
                         .pathMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
                         .pathMatchers(HttpMethod.GET, "/me").authenticated()
                         .anyExchange().denyAll())
-                .oauth2ResourceServer(resourceServer -> resourceServer.jwt(jwt -> {
-                }))
+                .oauth2ResourceServer(server -> server.jwt(jwt ->
+                        jwt.jwtAuthenticationConverter(roleConverter())))
                 .build();
+    }
+
+    private ReactiveJwtAuthenticationConverter roleConverter() {
+        var converter = new ReactiveJwtAuthenticationConverter();
+        converter.setJwtGrantedAuthoritiesConverter(token ->
+                Flux.just(new SimpleGrantedAuthority("ROLE_" + token.getClaimAsString(ROLE_CLAIM))));
+        return converter;
     }
 
     private OAuth2TokenValidator<Jwt> createJwtValidator() {

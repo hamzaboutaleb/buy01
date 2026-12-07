@@ -9,6 +9,11 @@ spring:
       server:
         webflux:
           routes:
+            - id: media-images
+              uri: lb://media-service
+              predicates:
+                - Path=/media/images,/media/images/{id}
+                - Method=GET,POST,DELETE
             - id: public-product-list
               uri: lb://product-service
               predicates:
