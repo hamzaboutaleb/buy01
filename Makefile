@@ -22,7 +22,11 @@ keys:
 	fi
 	@printf 'HOST_UID=%s\nHOST_GID=%s\n' "$(shell id -u)" "$(shell id -g)" > .env
 
-up:
+secrets/media-password:
+	@mkdir -p secrets
+	@umask 077; openssl rand -hex 32 > $@
+
+up: secrets/media-password
 	docker compose up --build --wait
 
 build:

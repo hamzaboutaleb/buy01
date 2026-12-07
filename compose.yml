@@ -12,6 +12,47 @@ x-app-healthcheck: &app-healthcheck
   start_period: 30s
 
 services:
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: server /data
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: buy01
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/media-password
+    secrets:
+      - media-password
+    volumes:
+      - image-data:/data
+    networks:
+      - backend
+
+  media-service:
+    build:
+      context: .
+      args:
+        SERVICE_MODULE: media-service
+    image: buy01/media-service:local
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: "8083"
+      MONGODB_URI: mongodb://mongodb:27017/buy01_media?serverSelectionTimeoutMS=5000
+      EUREKA_SERVER_URL: http://discovery-service:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+      S3_ENDPOINT: http://minio:9000
+    secrets:
+      - media-password
+    depends_on:
+      minio:
+        condition: service_started
+      mongodb:
+        condition: service_healthy
+      discovery-service:
+        condition: service_healthy
+    healthcheck: *app-healthcheck
+    networks:
+      - backend
+
   mongodb:
     image: mongo:8.0
     restart: unless-stopped
@@ -109,6 +150,8 @@ services:
         condition: service_healthy
       product-service:
         condition: service_healthy
+      media-service:
+        condition: service_healthy
     healthcheck: *app-healthcheck
     networks:
       - edge
@@ -120,9 +163,12 @@ networks:
     internal: true
 
 volumes:
+  image-data:
   mongodb-data:
 
 secrets:
+  media-password:
+    file: ./secrets/media-password
   jwt-private-key:
     file: ${JWT_PRIVATE_KEY_FILE:-./secrets/user-private.pem}
   jwt-public-key:
