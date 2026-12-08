@@ -11,7 +11,8 @@ public record UserAccount(
         @Id String id,
         @Indexed(name = "users_email_unique", unique = true) String email,
         String passwordHash,
-        UserRole role
+        UserRole role,
+        String avatarUrl
 ) {
     public static String normalizeEmail(String email) {
         return email.toLowerCase(Locale.ROOT);

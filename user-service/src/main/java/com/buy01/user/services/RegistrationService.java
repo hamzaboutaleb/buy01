@@ -26,7 +26,7 @@ public class RegistrationService {
 
         String normalizedEmail = UserAccount.normalizeEmail(email);
         String passwordHash = passwordEncoder.encode(password);
-        UserAccount account = accounts.insert(new UserAccount(null, normalizedEmail, passwordHash, role));
+        UserAccount account = accounts.insert(new UserAccount(null, normalizedEmail, passwordHash, role, null));
         return new RegisteredAccount(account.id(), account.email(), account.role());
     }
 
