@@ -1,6 +1,6 @@
 # Buy 01
 
-Buy 01 runs its backend as four services: API Gateway, User Service, Product Service, and Discovery Service. Docker Compose keeps the services and MongoDB on a private network. Only the Gateway port is published to the host.
+Buy 01 runs API Gateway, Discovery Service, User Service, Product Service, and Media Service. Docker Compose keeps the services, MongoDB, and MinIO on a private network. Only the Gateway port is published to the host.
 
 ## Run the backend
 
@@ -22,10 +22,31 @@ The key command records the current host UID and GID in the ignored `.env` file.
 
 The public catalog is available at `http://localhost:8080/products`. Register and login through the same Gateway at `http://localhost:8080/auth/register` and `http://localhost:8080/auth/login`.
 
-Stop the services and preserve MongoDB data with:
+Stop the services and preserve MongoDB and MinIO data with:
 
 ```bash
 make down
 ```
 
-Only the Gateway is published. MongoDB, Discovery Service, User Service, and Product Service have no host ports and communicate over the internal Compose network. The Gateway listens on localhost by default. Set `GATEWAY_BIND_ADDRESS=0.0.0.0` when the Gateway must accept connections from outside the host.
+The Gateway listens on localhost by default. Set `GATEWAY_BIND_ADDRESS=0.0.0.0` when the Gateway must accept connections from outside the host.
+
+## Images
+
+`make up` creates `secrets/media-password` on first use. Media Service registers with Eureka on port 8083 and creates the private `buy01-images` bucket in MinIO. MongoDB stores the generated ID, seller ID, and content type. The local Compose setup shares MinIO administrator credentials with Media Service. For deployment, provision a dedicated bucket and limited credentials.
+
+Set `SELLER_TOKEN` to the access token from a seller login. Upload one JPEG or PNG using the multipart field `file`. The service checks the filename, declared MIME type, file signature, and decoded image. The limits are 2 MiB (2,097,152 bytes) and 16 million pixels.
+
+```bash
+curl -i -H "Authorization: Bearer $SELLER_TOKEN" \
+  -F 'file=@photo.jpg;type=image/jpeg' http://localhost:8080/media/images
+```
+
+The response is `201 Created` with an `id` and a relative `url`. Set `IMAGE_ID` to the returned ID for the following commands.
+
+```bash
+curl -o downloaded.jpg "http://localhost:8080/media/images/$IMAGE_ID"
+curl -i -X DELETE -H "Authorization: Bearer $SELLER_TOKEN" \
+  "http://localhost:8080/media/images/$IMAGE_ID"
+```
+
+Downloads are public and support ETag revalidation. Cached copies can remain visible for five minutes after deletion. Successful deletion returns `204`. Invalid images return `400`, missing credentials on writes return `401`, and client writes return `403`. Missing images and attempts to delete another seller's image return `404`.
