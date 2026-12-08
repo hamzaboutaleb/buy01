@@ -1,4 +1,7 @@
 {
+  "/me": {
+    "target": "http://127.0.0.1:8080"
+  },
   "/media/images": {
     "target": "http://127.0.0.1:8080"
   },
