@@ -4,6 +4,10 @@ server:
 spring:
   application:
     name: user-service
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
   mongodb:
     uri: "${MONGODB_URI:mongodb://127.0.0.1:${MONGO_PORT:27017}/buy01_users?serverSelectionTimeoutMS=2000}"
   data:
@@ -14,7 +18,7 @@ eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
-    fetch-registry: false
+    fetch-registry: true
   instance:
     health-check-url-path: /actuator/health
 
