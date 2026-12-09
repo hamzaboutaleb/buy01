@@ -30,6 +30,27 @@ make down
 
 The Gateway listens on localhost by default. Set `GATEWAY_BIND_ADDRESS=0.0.0.0` when the Gateway must accept connections from outside the host.
 
+## Profile
+
+Use the access token from login as `TOKEN`. Both roles can read their profile and change their email. A successful request returns `id`, `email`, `role`, and `avatarUrl`. The avatar URL is null until the first upload.
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/me
+
+curl -X PUT -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"new@example.com"}' http://localhost:8080/me
+```
+
+An invalid email returns `400`. An email used by another account returns `409`. Use the updated email for subsequent logins.
+
+Sellers can replace their avatar with a separate multipart request. The User Service checks the account role and forwards the image to Media Service. Client accounts receive `403`. Replacing an avatar keeps the previous image available at its original URL until the owner deletes it.
+
+```bash
+curl -X PUT -H "Authorization: Bearer $TOKEN" \
+  -F 'avatar=@photo.jpg;type=image/jpeg' http://localhost:8080/me
+```
+
 ## Images
 
 `make up` creates `secrets/media-password` on first use. Media Service registers with Eureka on port 8083 and creates the private `buy01-images` bucket in MinIO. MongoDB stores the generated ID, seller ID, and content type. The local Compose setup shares MinIO administrator credentials with Media Service. For deployment, provision a dedicated bucket and limited credentials.
