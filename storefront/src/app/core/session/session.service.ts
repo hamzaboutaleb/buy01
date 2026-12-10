@@ -18,6 +18,10 @@ export class SessionService {
     }
   }
 
+  accessToken(): string | null {
+    return this.signedIn() ? sessionStorage.getItem(tokenKey) : null;
+  }
+
   start(token: string, expiresInSeconds: number): void {
     const duration = expiresInSeconds * 1000;
     sessionStorage.setItem(tokenKey, token);
