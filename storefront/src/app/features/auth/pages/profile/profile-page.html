@@ -1,0 +1,45 @@
+<app-auth-layout heading="My profile">
+  @if (profile(); as account) {
+    <div class="profile">
+      <div class="profile__identity">
+        <div class="profile__photo">
+          @if ((preview() || account.avatarUrl) && !imageFailed()) {
+            <img [src]="preview() || account.avatarUrl" (error)="photoUnavailable()"
+              [alt]="preview() ? 'New photo preview' : 'Current profile photo'" />
+          } @else {
+            <span aria-hidden="true">{{ account.email.charAt(0).toUpperCase() }}</span>
+          }
+        </div>
+        <div class="profile__details">
+          <p class="profile__role">{{ account.role === 'SELLER' ? 'Seller' : 'Client' }}</p>
+          <p>{{ account.email }}</p>
+        </div>
+      </div>
+      @if (account.role === 'SELLER') {
+        <section class="profile__editor" aria-labelledby="photo-title">
+          <h2 id="photo-title">Profile photo</h2>
+          <p class="profile__hint" id="photo-hint">JPEG or PNG · Up to 2 MB and 16 megapixels</p>
+          <input #picker type="file" accept="image/jpeg,image/png" hidden (change)="choosePhoto(picker)" />
+          <button class="profile__choose" type="button" aria-describedby="photo-hint"
+            (click)="picker.click()" [disabled]="saving()">
+            {{ preview() ? 'Choose another photo' : account.avatarUrl ? 'Change photo' : 'Choose photo' }}
+          </button>
+          @if (preview()) {
+            <div class="profile__actions">
+              <button type="button" (click)="discard()" [disabled]="saving()">Cancel</button>
+              <button class="auth__submit" type="button" (click)="savePhoto()" [disabled]="saving()">
+                {{ saving() ? 'Saving…' : 'Save photo' }}
+              </button>
+            </div>
+          }
+        </section>
+      }
+    </div>
+  } @else if (error()) {
+    <button class="profile__choose" type="button" (click)="loadProfile()">Try again</button>
+  } @else {
+    <p class="auth__subtitle" role="status">Loading profile…</p>
+  }
+  <p class="profile__status" role="status">{{ message() }}</p>
+  <p class="auth__error" role="alert">{{ error() }}</p>
+</app-auth-layout>

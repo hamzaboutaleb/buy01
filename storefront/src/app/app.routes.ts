@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/session/auth.guard';
 
 export const routes: Routes = [
   {
@@ -18,6 +19,13 @@ export const routes: Routes = [
     title: 'Create an account | Souqna',
     loadComponent: () =>
       import('./features/auth/pages/register/register-page').then((m) => m.RegisterPage),
+  },
+  {
+    path: 'profile',
+    title: 'My profile | Souqna',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/auth/pages/profile/profile-page').then((m) => m.ProfilePage),
   },
   { path: '**', redirectTo: '' },
 ];

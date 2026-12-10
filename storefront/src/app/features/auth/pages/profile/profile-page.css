@@ -1,0 +1,64 @@
+@reference "../../../../../styles.css";
+
+.profile {
+  @apply mt-6 grid gap-6;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.profile__identity,
+.profile__actions {
+  @apply flex items-center gap-4;
+}
+
+.profile__photo {
+  @apply grid size-20 shrink-0 place-items-center overflow-hidden rounded-full text-3xl font-semibold;
+  color: var(--blue);
+  background: #e9f5fc;
+}
+
+.profile__photo img {
+  @apply size-full object-cover;
+}
+
+.profile__details {
+  overflow-wrap: anywhere;
+}
+
+.profile__role,
+.profile__editor h2 {
+  @apply font-semibold;
+}
+
+.profile__editor {
+  @apply border-t border-slate-200 pt-5;
+}
+
+.profile__hint {
+  @apply mt-1 text-sm text-slate-600;
+}
+
+.profile__choose {
+  @apply mt-4 min-h-12 w-full rounded-xl border border-blue-200 font-semibold;
+  color: var(--blue);
+}
+
+.profile__choose:enabled:hover {
+  @apply bg-blue-50;
+}
+
+.profile__actions {
+  @apply mt-4 justify-end gap-6;
+}
+
+.profile__actions .auth__submit {
+  @apply mt-0 px-6;
+}
+
+.profile__status:not(:empty),
+.auth__error:not(:empty) {
+  @apply mt-4 text-sm;
+}
+
+.profile__status {
+  @apply text-green-800;
+}

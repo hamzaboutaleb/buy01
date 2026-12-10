@@ -19,8 +19,9 @@ export class LoginPage {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly registeredEmail: string =
-    this.router.currentNavigation()?.extras.state?.['registeredEmail'] ?? '';
+  private readonly registration = this.router.currentNavigation()?.extras.state;
+  protected readonly registeredEmail: string = this.registration?.['registeredEmail'] ?? '';
+  protected readonly newSeller = this.registration?.['registeredRole'] === 'SELLER';
   protected readonly submitting = signal(false);
   protected readonly error = signal('');
   protected readonly form = inject(FormBuilder).nonNullable.group({
@@ -47,7 +48,7 @@ export class LoginPage {
         finalize(() => this.submitting.set(false)),
       )
       .subscribe({
-        next: () => void this.router.navigateByUrl('/'),
+        next: () => void this.router.navigateByUrl(this.newSeller ? '/profile' : '/'),
         error: (error: HttpErrorResponse) => this.showError(error.status),
       });
   }

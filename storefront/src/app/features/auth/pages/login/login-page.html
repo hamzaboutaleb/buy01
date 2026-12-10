@@ -1,10 +1,10 @@
 <app-auth-layout heading="Sign in">
   <p class="auth__subtitle" role="status">
-    {{
-      registeredEmail
-        ? 'Account created. Sign in to continue.'
-        : 'Use your Souqna account to continue'
-    }}
+    @if (newSeller) {
+      Account created. Sign in to add your seller photo.
+    } @else {
+      {{ registeredEmail ? 'Account created. Sign in to continue.' : 'Use your Souqna account to continue' }}
+    }
   </p>
   <form class="auth__form" [formGroup]="form" (ngSubmit)="submit()">
     <app-credentials

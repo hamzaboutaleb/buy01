@@ -50,9 +50,9 @@ export class RegisterPage {
         finalize(() => this.submitting.set(false)),
       )
       .subscribe({
-        next: ({ email }) =>
+        next: ({ email, role }) =>
           void this.router.navigateByUrl('/login', {
-            state: { registeredEmail: email },
+            state: { registeredEmail: email, registeredRole: role },
             replaceUrl: true,
           }),
         error: (response: HttpErrorResponse) => this.showError(response.status, account.email),

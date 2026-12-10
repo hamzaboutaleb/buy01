@@ -10,6 +10,7 @@
         Souqna
       </a>
       @if (session.signedIn()) {
+        <a routerLink="/profile">My profile</a>
         <button type="button" (click)="session.clear()">Sign out</button>
       } @else {
         <a routerLink="/login">Sign in</a>
