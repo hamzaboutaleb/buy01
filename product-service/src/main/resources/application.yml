@@ -4,6 +4,11 @@ server:
 spring:
   application:
     name: product-service
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/buy01_products?serverSelectionTimeoutMS=2000}
+  data:
+    mongodb:
+      auto-index-creation: true
 
 eureka:
   client:

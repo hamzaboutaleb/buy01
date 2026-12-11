@@ -1,19 +1,27 @@
 package com.buy01.product;
 
-import java.util.List;
-
+import com.buy01.product.model.Product;
+import com.buy01.product.services.ProductQueryService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @RestController
+@RequestMapping("/products")
+@RequiredArgsConstructor
 public class ProductController {
 
-    @GetMapping("/products")
-    public List<?> listProducts() {
-        log.debug("Listing products");
-        return List.of();
+    private final ProductQueryService products;
+
+    @GetMapping
+    public java.util.List<Product> listProducts() {
+        return products.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Product findProduct(@PathVariable String id) {
+        return products.findById(id);
     }
 }
