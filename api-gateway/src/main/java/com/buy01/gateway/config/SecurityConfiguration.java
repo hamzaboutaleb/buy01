@@ -54,7 +54,10 @@ class SecurityConfiguration {
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
-                        .pathMatchers(HttpMethod.GET, "/products").permitAll()
+                        .pathMatchers(HttpMethod.GET, "/products", "/products/{id}").permitAll()
+                        .pathMatchers(HttpMethod.POST, "/products").hasRole("SELLER")
+                        .pathMatchers(HttpMethod.PUT, "/products/{id}").hasRole("SELLER")
+                        .pathMatchers(HttpMethod.DELETE, "/products/{id}").hasRole("SELLER")
                         .pathMatchers(HttpMethod.GET, "/media/images/{id}").permitAll()
                         .pathMatchers(HttpMethod.POST, "/media/images").hasRole("SELLER")
                         .pathMatchers(HttpMethod.DELETE, "/media/images/{id}").hasRole("SELLER")

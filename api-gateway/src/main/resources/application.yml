@@ -14,11 +14,11 @@ spring:
               predicates:
                 - Path=/media/images,/media/images/{id}
                 - Method=GET,POST,DELETE
-            - id: public-product-list
+            - id: products
               uri: lb://product-service
               predicates:
-                - Path=/products
-                - Method=GET
+                - Path=/products,/products/{id}
+                - Method=GET,POST,PUT,DELETE
             - id: public-auth
               uri: lb://user-service
               predicates:
