@@ -27,6 +27,7 @@ public class ProductService {
 
     private final ProductRepository products;
     private final MongoTemplate mongo;
+    private final ProductImages images;
 
     public List<ProductResponse> findAll() {
         return products.findAllByOrderByCreatedAtDesc().stream().map(ProductResponse::from).toList();
@@ -39,7 +40,7 @@ public class ProductService {
     public ProductResponse create(String sellerId, ProductRequest request) {
         Instant now = Instant.now();
         var product = new Product(null, sellerId, request.name().strip(), request.description().strip(),
-                request.price(), CURRENCY, imageUrls(request), now, now);
+                request.price(), CURRENCY, images.validate(sellerId, request.imageUrls()), now, now);
         return ProductResponse.from(products.insert(product));
     }
 
@@ -47,7 +48,7 @@ public class ProductService {
         var changes = Update.update("name", request.name().strip())
                 .set("description", request.description().strip())
                 .set("price", request.price())
-                .set("imageUrls", imageUrls(request))
+                .set("imageUrls", images.validate(sellerId, request.imageUrls()))
                 .set("updatedAt", Instant.now());
         var options = FindAndModifyOptions.options().returnNew(true);
         var updated = mongo.findAndModify(ownedProduct(id, sellerId), changes, options, Product.class);
@@ -65,10 +66,6 @@ public class ProductService {
 
     private Query ownedProduct(String id, String sellerId) {
         return Query.query(Criteria.where("id").is(id).and("sellerId").is(sellerId));
-    }
-
-    private List<String> imageUrls(ProductRequest request) {
-        return request.imageUrls() == null ? List.of() : List.copyOf(request.imageUrls());
     }
 
     private ResponseStatusException notFound() {
