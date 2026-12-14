@@ -118,9 +118,12 @@ services:
     restart: unless-stopped
     environment:
       SERVER_PORT: "8082"
+      MONGODB_URI: mongodb://mongodb:27017/buy01_products?serverSelectionTimeoutMS=5000
       EUREKA_SERVER_URL: http://discovery-service:8761/eureka/
       EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
     depends_on:
+      mongodb:
+        condition: service_healthy
       discovery-service:
         condition: service_healthy
     healthcheck: *app-healthcheck

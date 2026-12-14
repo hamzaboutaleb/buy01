@@ -9,6 +9,8 @@ spring:
   data:
     mongodb:
       auto-index-creation: true
+      representation:
+        big-decimal: DECIMAL128
 
 eureka:
   client:
