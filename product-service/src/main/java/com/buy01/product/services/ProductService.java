@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.buy01.product.dto.ProductRequest;
+import com.buy01.product.dto.ProductResponse;
 import com.buy01.product.model.Product;
 import com.buy01.product.repository.ProductRepository;
 
@@ -21,33 +22,26 @@ public class ProductService {
 
     private final ProductRepository products;
 
-    public Product create(String sellerId, ProductRequest request) {
-        Instant now = Instant.now();
-        return products.insert(new Product(
-                null,
-                sellerId,
-                request.name().trim(),
-                request.description().trim(),
-                request.price(),
-                CURRENCY,
-                imageUrls(request),
-                now,
-                now));
+    public List<ProductResponse> findAll() {
+        return products.findAllByOrderByCreatedAtDesc().stream().map(ProductResponse::from).toList();
     }
 
-    public Product update(String id, String sellerId, ProductRequest request) {
-        Product current = findOwnedProduct(id, sellerId);
-        Product updated = new Product(
-                current.id(),
-                current.sellerId(),
-                request.name().trim(),
-                request.description().trim(),
-                request.price(),
-                current.currency(),
-                imageUrls(request),
-                current.createdAt(),
-                Instant.now());
-        return products.save(updated);
+    public ProductResponse findById(String id) {
+        return products.findById(id).map(ProductResponse::from).orElseThrow(this::notFound);
+    }
+
+    public ProductResponse create(String sellerId, ProductRequest request) {
+        Instant now = Instant.now();
+        var product = new Product(null, sellerId, request.name().strip(), request.description().strip(),
+                request.price(), CURRENCY, imageUrls(request), now, now);
+        return ProductResponse.from(products.insert(product));
+    }
+
+    public ProductResponse update(String id, String sellerId, ProductRequest request) {
+        var current = findOwnedProduct(id, sellerId);
+        var updated = new Product(current.id(), sellerId, request.name().strip(), request.description().strip(),
+                request.price(), current.currency(), imageUrls(request), current.createdAt(), Instant.now());
+        return ProductResponse.from(products.save(updated));
     }
 
     public void delete(String id, String sellerId) {
@@ -60,6 +54,10 @@ public class ProductService {
 
     private Product findOwnedProduct(String id, String sellerId) {
         return products.findByIdAndSellerId(id, sellerId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found."));
+                .orElseThrow(this::notFound);
+    }
+
+    private ResponseStatusException notFound() {
+        return new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found.");
     }
 }
