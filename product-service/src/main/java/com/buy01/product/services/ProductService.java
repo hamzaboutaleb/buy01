@@ -1,8 +1,9 @@
 package com.buy01.product.services;
 
 import java.time.Instant;
-import java.util.List;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Slice;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -29,8 +30,12 @@ public class ProductService {
     private final MongoTemplate mongo;
     private final ProductImages images;
 
-    public List<ProductResponse> findAll() {
-        return products.findAllByOrderByCreatedAtDesc().stream().map(ProductResponse::from).toList();
+    public Slice<ProductResponse> findPage(int page, int size) {
+        if (page < 0 || size < 1 || size > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Page must be non-negative and size must be 1 to 100.");
+        }
+        return products.findAllByOrderByCreatedAtDescIdDesc(PageRequest.of(page, size))
+                .map(ProductResponse::from);
     }
 
     public ProductResponse findById(String id) {

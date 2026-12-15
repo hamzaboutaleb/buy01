@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.buy01.product.dto.ProductRequest;
@@ -32,8 +33,13 @@ public class ProductController {
     private final ProductService products;
 
     @GetMapping
-    public List<ProductResponse> listProducts() {
-        return products.findAll();
+    public ResponseEntity<List<ProductResponse>> listProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        var result = products.findPage(page, size);
+        return ResponseEntity.ok()
+                .header("X-Has-Next", Boolean.toString(result.hasNext()))
+                .body(result.getContent());
     }
 
     @GetMapping("/{id}")

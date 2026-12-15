@@ -30,6 +30,18 @@ make down
 
 The Gateway listens on localhost by default. Set `GATEWAY_BIND_ADDRESS=0.0.0.0` when the Gateway must accept connections from outside the host.
 
+## Products
+
+Anyone can read `GET /products/{id}` and `GET /products?page=0&size=20`. Pages start at zero and default to 20 items. The maximum size is 100. The response is an array ordered newest first, with product ID breaking ties. Check the `X-Has-Next` response header before requesting another page.
+
+Sellers can create products with `POST /products`, replace them with `PUT /products/{id}` and delete them with `DELETE /products/{id}`. Send the seller's bearer token. Only the owner can edit or delete a product. Missing and unowned products return `404`.
+
+```json
+{"name":"Ceramic vase","description":"Hand painted in Safi","price":240.50,"imageUrls":[]}
+```
+
+Prices are in MAD with up to two decimal places. Supply up to eight distinct relative URLs returned by Media Service for images owned by this seller. Omitting `imageUrls` on replacement clears the image list.
+
 ## Profile
 
 Use the access token from login as `TOKEN`. Both roles can read their profile and change their email. A successful request returns `id`, `email`, `role`, and `avatarUrl`. The avatar URL is null until the first upload.
