@@ -6,14 +6,14 @@ import java.util.List;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
-import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document("products")
 @CompoundIndex(name = "catalog_order", def = "{'createdAt': -1, '_id': -1}")
+@CompoundIndex(name = "seller_catalog_order", def = "{'sellerId': 1, 'createdAt': -1, '_id': -1}")
 public record Product(
         @Id String id,
-        @Indexed String sellerId,
+        String sellerId,
         String name,
         String description,
         BigDecimal price,

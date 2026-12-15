@@ -55,6 +55,7 @@ class SecurityConfiguration {
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
                         .pathMatchers(HttpMethod.GET, "/products", "/products/{id}").permitAll()
+                        .pathMatchers(HttpMethod.GET, "/me/products").hasRole("SELLER")
                         .pathMatchers(HttpMethod.POST, "/products").hasRole("SELLER")
                         .pathMatchers(HttpMethod.PUT, "/products/{id}").hasRole("SELLER")
                         .pathMatchers(HttpMethod.DELETE, "/products/{id}").hasRole("SELLER")

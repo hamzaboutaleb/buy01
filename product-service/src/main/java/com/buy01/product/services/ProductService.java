@@ -31,11 +31,20 @@ public class ProductService {
     private final ProductImages images;
 
     public Slice<ProductResponse> findPage(int page, int size) {
+        return products.findAllByOrderByCreatedAtDescIdDesc(pageRequest(page, size))
+                .map(ProductResponse::from);
+    }
+
+    public Slice<ProductResponse> findSellerPage(String sellerId, int page, int size) {
+        return products.findBySellerIdOrderByCreatedAtDescIdDesc(sellerId, pageRequest(page, size))
+                .map(ProductResponse::from);
+    }
+
+    private PageRequest pageRequest(int page, int size) {
         if (page < 0 || size < 1 || size > 100) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Page must be non-negative and size must be 1 to 100.");
         }
-        return products.findAllByOrderByCreatedAtDescIdDesc(PageRequest.of(page, size))
-                .map(ProductResponse::from);
+        return PageRequest.of(page, size);
     }
 
     public ProductResponse findById(String id) {

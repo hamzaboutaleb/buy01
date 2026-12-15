@@ -34,6 +34,12 @@ The Gateway listens on localhost by default. Set `GATEWAY_BIND_ADDRESS=0.0.0.0` 
 
 Anyone can read `GET /products/{id}` and `GET /products?page=0&size=20`. Pages start at zero and default to 20 items. The maximum size is 100. The response is an array ordered newest first, with product ID breaking ties. Check the `X-Has-Next` response header before requesting another page.
 
+Use `GET /me/products` to list the signed-in seller's products with the same pagination and ordering. The gateway derives the seller ID from the bearer token. Missing or invalid credentials return `401`, client accounts receive `403`, and a seller with no products receives `200` with `[]`.
+
+```bash
+curl -i -H "Authorization: Bearer $SELLER_TOKEN" 'http://localhost:8080/me/products?page=0&size=20'
+```
+
 Sellers can create products with `POST /products`, replace them with `PUT /products/{id}` and delete them with `DELETE /products/{id}`. Send the seller's bearer token. Only the owner can edit or delete a product. Missing and unowned products return `404`.
 
 ```json

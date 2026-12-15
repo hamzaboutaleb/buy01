@@ -8,4 +8,6 @@ import com.buy01.product.model.Product;
 
 public interface ProductRepository extends MongoRepository<Product, String> {
     Slice<Product> findAllByOrderByCreatedAtDescIdDesc(Pageable pageable);
+
+    Slice<Product> findBySellerIdOrderByCreatedAtDescIdDesc(String sellerId, Pageable pageable);
 }
