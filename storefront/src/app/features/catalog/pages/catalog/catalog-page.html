@@ -28,17 +28,30 @@
     <section aria-labelledby="products-title">
       <div class="catalog__heading">
         <h2 id="products-title">Products</h2>
-        @if (count() === 0 || count() === null) {
+        @if (!products().length && !loading() && !failed()) {
           <span>Preview · Sample products</span>
         }
       </div>
 
-      @if (count() === undefined) {
-        <p role="status">Loading products…</p>
-      } @else if (count() === null || count() === 0) {
-        @if (count() === null) {
-          <p class="mb-4" role="alert">Live products are unavailable. Showing samples for now.</p>
-        }
+      @if (products().length) {
+        <ul class="catalog__grid">
+          @for (item of products(); track item.id) {
+            <li class="product min-w-0 wrap-anywhere">
+              <div class="product__image grid place-items-center overflow-hidden bg-slate-100">
+                <span class="col-start-1 row-start-1 text-sm text-slate-600">No photo</span>
+                @if (item.imageUrls[0]; as url) {
+                  <img #photo [src]="url" [alt]="item.name" loading="lazy"
+                    class="col-start-1 row-start-1 size-full object-cover bg-white"
+                    (error)="photo.hidden = true" />
+                }
+              </div>
+              <h3 class="product__name">{{ item.name }}</h3>
+              <p class="product__seller line-clamp-2">{{ item.description }}</p>
+              <p class="product__price">{{ item.price }} {{ item.currency }}</p>
+            </li>
+          }
+        </ul>
+      } @else if (!loading() && !failed()) {
         <ul class="catalog__grid">
           @for (item of samples; track item.art) {
             <li class="product">
@@ -49,8 +62,16 @@
             </li>
           }
         </ul>
-      } @else {
-        <p>Products available: {{ count() }}</p>
+      }
+
+      @if (failed()) {
+        <p class="mt-5 text-center" role="alert">Could not load products. Please try again.</p>
+      }
+      @if (hasNext()) {
+        <button type="button" class="catalog__register mx-auto mt-6 block disabled:opacity-60"
+          (click)="loadMore()" [disabled]="loading()">
+          {{ loading() ? 'Loading products…' : failed() ? 'Try again' : 'Load more' }}
+        </button>
       }
     </section>
   </main>
