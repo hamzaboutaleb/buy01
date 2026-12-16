@@ -6,11 +6,21 @@ import java.time.Duration;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Scope;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
 @Configuration(proxyBeanMethods = false)
 class MediaClientConfiguration {
+
+    // Eureka must reach its configured URL before service discovery is available.
+    @Bean
+    @Primary
+    @Scope("prototype")
+    RestClient.Builder directClientBuilder() {
+        return RestClient.builder();
+    }
 
     @Bean
     @LoadBalanced
