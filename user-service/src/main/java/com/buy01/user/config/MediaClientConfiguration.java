@@ -22,7 +22,7 @@ class MediaClientConfiguration {
     }
 
     @Bean
-    RestClient mediaClient(@LoadBalanced RestClient.Builder builder) {
+    RestClient mediaRestClient(@LoadBalanced RestClient.Builder builder) {
         return builder.build();
     }
 }

@@ -19,12 +19,12 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 class MediaClient {
 
-    private final RestClient mediaClient;
+    private final RestClient mediaRestClient;
 
     String uploadAvatar(String sellerId, MultipartFile avatar) {
         var form = avatarForm(avatar);
         try {
-            var image = mediaClient.post().uri("/media/images")
+            var image = mediaRestClient.post().uri("/media/images")
                     .header("X-User-Id", sellerId)
                     .header("X-Role", "SELLER")
                     .contentType(MediaType.MULTIPART_FORM_DATA)
