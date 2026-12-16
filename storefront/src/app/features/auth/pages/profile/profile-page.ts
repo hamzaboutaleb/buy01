@@ -2,15 +2,15 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { AuthLayout } from '../../components/auth-layout/auth-layout';
+import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { Profile } from '../../data-access/profile.model';
 import { ProfileService } from '../../data-access/profile.service';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [AuthLayout],
+  imports: [MarketHeader],
   templateUrl: './profile-page.html',
-  styleUrls: ['../../components/auth-form.css', './profile-page.css'],
+  styleUrl: './profile-page.css',
 })
 export class ProfilePage {
   private readonly profiles = inject(ProfileService);

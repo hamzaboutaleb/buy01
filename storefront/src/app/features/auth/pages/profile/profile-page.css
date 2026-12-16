@@ -1,64 +1,136 @@
 @reference "../../../../../styles.css";
 
-.profile {
-  @apply mt-6 grid gap-6;
-  grid-template-columns: minmax(0, 1fr);
+:host {
+  --blue: #214fbc;
+  display: block;
+  min-height: 100dvh;
+  background: #f5f8fc;
+  color: #182d50;
 }
 
-.profile__identity,
-.profile__actions {
-  @apply flex items-center gap-4;
+.profile {
+  width: min(90%, 780px);
+  margin-inline: auto;
+  padding-block: clamp(28px, 5vw, 64px);
+}
+
+.profile__title {
+  margin-bottom: 24px;
+  font-size: clamp(30px, 5vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.profile__card {
+  @apply overflow-hidden rounded-3xl bg-white;
+  border: 1px solid #dfe7f2;
+  box-shadow: 0 8px 28px #1938600a;
+}
+
+.profile__cover {
+  height: clamp(124px, 24vw, 192px);
+  background: #e9f5fc url('../../../../shared/assets/market.svg') center bottom / cover no-repeat;
+}
+
+.profile__body {
+  padding: 0 clamp(18px, 5vw, 40px) 36px;
+}
+
+.profile__identity {
+  @apply flex flex-wrap items-end gap-4;
+  margin-top: -44px;
 }
 
 .profile__photo {
-  @apply grid size-20 shrink-0 place-items-center overflow-hidden rounded-full text-3xl font-semibold;
+  @apply grid shrink-0 place-items-center overflow-hidden rounded-full;
+  background: #eff6ff;
+  font-size: 36px;
+  font-weight: 600;
+  width: clamp(92px, 16vw, 120px);
+  aspect-ratio: 1;
+  border: 5px solid white;
   color: var(--blue);
-  background: #e9f5fc;
 }
 
 .profile__photo img {
   @apply size-full object-cover;
 }
 
-.profile__details {
-  overflow-wrap: anywhere;
-}
-
-.profile__role,
-.profile__editor h2 {
-  @apply font-semibold;
-}
-
-.profile__editor {
-  @apply border-t border-slate-200 pt-5;
-}
-
-.profile__hint {
-  @apply mt-1 text-sm text-slate-600;
-}
-
-.profile__choose {
-  @apply mt-4 min-h-12 w-full rounded-xl border border-blue-200 font-semibold;
+.profile__button {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold;
+  border: 1px solid #c6d4ed;
   color: var(--blue);
 }
 
-.profile__choose:enabled:hover {
-  @apply bg-blue-50;
+.profile__button:enabled:hover {
+  background: #eef4ff;
+}
+
+.profile__button--primary {
+  background: var(--blue);
+  border-color: transparent;
+  color: white;
+}
+
+.profile__button--primary:enabled:hover {
+  background: #173d99;
+}
+
+.profile__button:disabled {
+  opacity: 0.6;
 }
 
 .profile__actions {
-  @apply mt-4 justify-end gap-6;
+  @apply mt-5 flex flex-wrap gap-3;
 }
 
-.profile__actions .auth__submit {
-  @apply mt-0 px-6;
+.profile__hint,
+.profile__fields dt {
+  color: #546782;
+  font-size: 14px;
+}
+
+.profile__hint {
+  margin-top: 12px;
+}
+
+.profile__details {
+  @apply mt-7 border-t border-slate-200 pt-6;
+}
+
+.profile__details h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.profile__fields {
+  @apply mt-5 grid gap-5;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.profile__fields dd {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  font-weight: 500;
 }
 
 .profile__status:not(:empty),
-.auth__error:not(:empty) {
-  @apply mt-4 text-sm;
+.profile__error:not(:empty) {
+  margin-top: 16px;
+  font-size: 14px;
 }
 
 .profile__status {
-  @apply text-green-800;
+  color: #166534;
+}
+
+.profile__error {
+  color: #a33022;
+}
+
+@media (min-width: 640px) {
+  .profile__fields {
+    grid-template-columns: minmax(0, 2fr) 1fr;
+  }
 }

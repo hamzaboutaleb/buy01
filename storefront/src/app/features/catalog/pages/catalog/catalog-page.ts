@@ -1,14 +1,13 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import { SessionService } from '../../../../core/session/session.service';
+import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { Product } from '../../data-access/product.model';
 import { CatalogService } from '../../data-access/catalog.service';
 
 @Component({
   selector: 'app-catalog-page',
-  imports: [RouterLink],
+  imports: [MarketHeader],
   templateUrl: './catalog-page.html',
   styleUrl: './catalog-page.css',
 })
@@ -20,7 +19,6 @@ export class CatalogPage {
     { art: 'cushion', name: 'Woven wool cushion', seller: 'Atlas Loom', price: 210 },
   ];
 
-  protected readonly session = inject(SessionService);
   private readonly catalog = inject(CatalogService);
   private readonly destroyRef = inject(DestroyRef);
   private nextPage = 0;

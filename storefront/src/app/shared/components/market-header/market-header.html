@@ -1,0 +1,23 @@
+<header class="market-header">
+  <nav class="market-header__nav" aria-label="Marketplace">
+    <a class="market-header__brand" routerLink="/" translate="no">
+      <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M5 10h22l2 17q0 3-3 3H6q-3 0-3-3Z" />
+        <path d="M10 12V9a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="3" />
+        <path d="M11 18q5 7 10 0" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+      Souqna
+    </a>
+    @if (session.signedIn()) {
+      @if (onProfile()) {
+        <a routerLink="/">Products</a>
+      } @else {
+        <a routerLink="/profile">My profile</a>
+      }
+      <button type="button" (click)="signOut()">Sign out</button>
+    } @else {
+      <a routerLink="/login">Sign in</a>
+      <a class="market-header__register" routerLink="/register">Join Souqna</a>
+    }
+  </nav>
+</header>
