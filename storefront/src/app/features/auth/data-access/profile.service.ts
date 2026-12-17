@@ -10,6 +10,10 @@ export class ProfileService {
     return this.http.get<Profile>('/me', { timeout: 10000 });
   }
 
+  updateEmail(email: string) {
+    return this.http.put<Profile>('/me', { email }, { timeout: 10000 });
+  }
+
   updateAvatar(file: File) {
     const body = new FormData();
     body.append('avatar', file);

@@ -56,7 +56,9 @@
           <dl class="profile__fields">
             <div>
               <dt>Email address</dt>
-              <dd>{{ account.email }}</dd>
+              <dd>
+                <app-email-editor [email]="account.email" (updated)="emailUpdated($event)" />
+              </dd>
             </div>
             <div>
               <dt>Account type</dt>

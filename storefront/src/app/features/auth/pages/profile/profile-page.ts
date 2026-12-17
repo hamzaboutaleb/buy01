@@ -3,12 +3,13 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
+import { EmailEditor } from '../../components/email-editor/email-editor';
 import { Profile } from '../../data-access/profile.model';
 import { ProfileService } from '../../data-access/profile.service';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [MarketHeader],
+  imports: [MarketHeader, EmailEditor],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css',
 })
@@ -35,6 +36,10 @@ export class ProfilePage {
       next: (profile) => this.profile.set(profile),
       error: () => this.error.set('Could not load your profile.'),
     });
+  }
+
+  protected emailUpdated(email: string): void {
+    this.profile.update((account) => account && { ...account, email });
   }
 
   protected choosePhoto(input: HTMLInputElement): void {
@@ -81,8 +86,8 @@ export class ProfilePage {
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.saving.set(false)),
     ).subscribe({
-      next: (profile) => {
-        this.profile.set(profile);
+      next: ({ avatarUrl }) => {
+        this.profile.update((account) => account && { ...account, avatarUrl });
         this.discard();
         this.message.set('Profile photo saved.');
       },
