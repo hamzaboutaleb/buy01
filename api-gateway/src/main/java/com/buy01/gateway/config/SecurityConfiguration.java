@@ -65,6 +65,7 @@ class SecurityConfiguration {
                         .pathMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
                         .pathMatchers(HttpMethod.GET, "/me").authenticated()
                         .pathMatchers(HttpMethod.PUT, "/me").authenticated()
+                        .pathMatchers(HttpMethod.DELETE, "/me/avatar").hasRole("SELLER")
                         .anyExchange().denyAll())
                 .oauth2ResourceServer(server -> server.jwt(jwt ->
                         jwt.jwtAuthenticationConverter(roleConverter())))

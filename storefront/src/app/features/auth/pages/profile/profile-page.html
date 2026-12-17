@@ -7,7 +7,7 @@
       <div class="profile__body">
         <div class="profile__identity">
           <div class="profile__photo">
-            @if ((preview() || account.avatarUrl) && !imageFailed()) {
+            @if (!removing() && (preview() || account.avatarUrl) && !imageFailed()) {
               <img
                 [src]="preview() || account.avatarUrl"
                 (error)="photoUnavailable()"
@@ -17,7 +17,7 @@
               <span aria-hidden="true">{{ account.email.charAt(0).toUpperCase() }}</span>
             }
           </div>
-          @if (account.role === 'SELLER') {
+          @if (account.role === 'SELLER' && !removing()) {
             <input #picker type="file" accept="image/jpeg,image/png" hidden (change)="choosePhoto(picker)" />
             <button
               type="button"
@@ -33,15 +33,25 @@
               </svg>
               {{ preview() ? 'Choose another' : account.avatarUrl ? 'Change photo' : 'Add photo' }}
             </button>
+            @if (account.avatarUrl && !preview()) {
+              <button class="profile__button profile__button--remove" type="button"
+                (click)="previewRemoval()" [disabled]="saving()">Remove photo</button>
+            }
           }
         </div>
         @if (account.role === 'SELLER') {
-          <p id="photo-hint" class="profile__hint">JPEG or PNG · Up to 2 MB and 16 megapixels</p>
-          @if (preview()) {
+          @if (removing()) {
+            <p class="profile__hint" role="status">
+              Remove this photo from your profile? Anyone with the image link can still view it.
+            </p>
+          } @else {
+            <p id="photo-hint" class="profile__hint">JPEG or PNG · Up to 2 MB and 16 megapixels</p>
+          }
+          @if (preview() || removing()) {
             <div class="profile__actions">
               <button class="profile__button profile__button--primary" type="button"
                 (click)="savePhoto()" [disabled]="saving()">
-                {{ saving() ? 'Saving…' : 'Save photo' }}
+                {{ saving() ? 'Saving…' : removing() ? 'Confirm removal' : 'Save photo' }}
               </button>
               <button type="button" class="profile__button" (click)="discard()" [disabled]="saving()">
                 Cancel

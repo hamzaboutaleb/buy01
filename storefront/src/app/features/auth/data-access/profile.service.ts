@@ -14,6 +14,10 @@ export class ProfileService {
     return this.http.put<Profile>('/me', { email }, { timeout: 10000 });
   }
 
+  removeAvatar() {
+    return this.http.delete<Profile>('/me/avatar', { timeout: 10000 });
+  }
+
   updateAvatar(file: File) {
     const body = new FormData();
     body.append('avatar', file);

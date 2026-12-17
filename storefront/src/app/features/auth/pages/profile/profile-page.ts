@@ -20,6 +20,7 @@ export class ProfilePage {
 
   protected readonly profile = signal<Profile | null>(null);
   protected readonly preview = signal('');
+  protected readonly removing = signal(false);
   protected readonly saving = signal(false);
   protected readonly error = signal('');
   protected readonly message = signal('');
@@ -61,7 +62,14 @@ export class ProfilePage {
     this.preview.set(URL.createObjectURL(file));
   }
 
+  protected previewRemoval(): void {
+    this.error.set('');
+    this.message.set('');
+    this.removing.set(true);
+  }
+
   protected discard(): void {
+    this.removing.set(false);
     if (this.preview()) URL.revokeObjectURL(this.preview());
     this.preview.set('');
     this.selectedFile = undefined;
@@ -79,25 +87,33 @@ export class ProfilePage {
   }
 
   protected savePhoto(): void {
-    if (!this.selectedFile || this.saving()) return;
+    if (this.saving()) return;
+    const request = this.removing()
+      ? this.profiles.removeAvatar()
+      : this.selectedFile && this.profiles.updateAvatar(this.selectedFile);
+    if (!request) return;
+
     this.saving.set(true);
     this.error.set('');
-    this.profiles.updateAvatar(this.selectedFile).pipe(
+    this.message.set('');
+    request.pipe(
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.saving.set(false)),
     ).subscribe({
       next: ({ avatarUrl }) => {
         this.profile.update((account) => account && { ...account, avatarUrl });
+        this.message.set(this.removing() ? 'Profile photo removed.' : 'Profile photo saved.');
         this.discard();
-        this.message.set('Profile photo saved.');
       },
-      error: (error: HttpErrorResponse) => this.showUploadError(error.status),
+      error: (error: HttpErrorResponse) => this.showPhotoError(error.status),
     });
   }
 
-  private showUploadError(status: number): void {
+  private showPhotoError(status: number): void {
     if (status === 403) {
       this.error.set('Only sellers can change their profile photo.');
+    } else if (this.removing()) {
+      this.error.set('Could not remove your photo. Please try again.');
     } else if (status === 400 || status === 413) {
       this.error.set('Choose a valid JPEG or PNG up to 2 MB and 16 megapixels.');
     } else {

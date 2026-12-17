@@ -35,12 +35,20 @@ public class ProfileService {
     }
 
     public ProfileResponse updateAvatar(String accountId, MultipartFile avatar) {
-        var account = findAccount(accountId);
-        if (account.role() != UserRole.SELLER) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only sellers can upload avatars.");
-        }
-        String url = media.uploadAvatar(account.id(), avatar);
+        requireSeller(accountId);
+        String url = media.uploadAvatar(accountId, avatar);
         return updateProfile(accountId, Update.update("avatarUrl", url));
+    }
+
+    public ProfileResponse removeAvatar(String accountId) {
+        requireSeller(accountId);
+        return updateProfile(accountId, new Update().unset("avatarUrl"));
+    }
+
+    private void requireSeller(String accountId) {
+        if (findAccount(accountId).role() != UserRole.SELLER) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only sellers can manage avatars.");
+        }
     }
 
     private UserAccount findAccount(String accountId) {

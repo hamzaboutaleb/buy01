@@ -5,7 +5,7 @@ import { tap } from 'rxjs';
 import { SessionService } from './session.service';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
-  if (request.url !== '/me') return next(request);
+  if (request.url !== '/me' && request.url !== '/me/avatar') return next(request);
 
   const session = inject(SessionService);
   const router = inject(Router);

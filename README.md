@@ -69,6 +69,8 @@ curl -X PUT -H "Authorization: Bearer $TOKEN" \
   -F 'avatar=@photo.jpg;type=image/jpeg' http://localhost:8080/me
 ```
 
+Sellers can remove their profile photo with `DELETE /me/avatar`. The response is `200` with the updated profile and a null `avatarUrl`, even if no photo was set. The image stays accessible at its original public URL so existing product references still work.
+
 ## Images
 
 `make up` creates `secrets/media-password` on first use. Media Service registers with Eureka on port 8083 and creates the private `buy01-images` bucket in MinIO. MongoDB stores the generated ID, seller ID, and content type. The local Compose setup shares MinIO administrator credentials with Media Service. For deployment, provision a dedicated bucket and limited credentials.

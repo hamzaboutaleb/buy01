@@ -29,6 +29,11 @@ spring:
               predicates:
                 - Path=/auth/register,/auth/login
                 - Method=POST
+            - id: remove-seller-avatar
+              uri: lb://user-service
+              predicates:
+                - Path=/me/avatar
+                - Method=DELETE
             - id: protected-user-profile
               uri: lb://user-service
               predicates:

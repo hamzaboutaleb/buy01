@@ -55,6 +55,7 @@ class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/me").permitAll()
                         .requestMatchers(HttpMethod.PUT, "/me").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/me/avatar").permitAll()
                         .anyRequest().denyAll())
                 .build();
     }

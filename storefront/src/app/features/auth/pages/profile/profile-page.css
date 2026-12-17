@@ -66,6 +66,11 @@
   background: #eef4ff;
 }
 
+.profile__button--remove {
+  color: #a33022;
+  border-color: #efc9c2;
+}
+
 .profile__button--primary {
   background: var(--blue);
   border-color: transparent;
