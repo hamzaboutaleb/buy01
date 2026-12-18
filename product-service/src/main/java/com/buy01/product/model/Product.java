@@ -18,7 +18,13 @@ public record Product(
         String description,
         BigDecimal price,
         String currency,
+        Integer quantity,
         List<String> imageUrls,
         Instant createdAt,
         Instant updatedAt) {
+
+    public Product {
+        // Products saved before stock tracking have no quantity.
+        quantity = quantity == null ? 0 : quantity;
+    }
 }

@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: product-service
+  jackson:
+    deserialization:
+      accept-float-as-int: false
   mongodb:
     uri: ${MONGODB_URI:mongodb://localhost:27017/buy01_products?serverSelectionTimeoutMS=2000}
   data:

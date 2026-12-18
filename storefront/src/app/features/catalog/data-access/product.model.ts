@@ -4,5 +4,6 @@ export interface Product {
   description: string;
   price: number;
   currency: string;
+  quantity: number;
   imageUrls: string[];
 }

@@ -42,7 +42,8 @@ public class ProductService {
 
     private PageRequest pageRequest(int page, int size) {
         if (page < 0 || size < 1 || size > 100) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Page must be non-negative and size must be 1 to 100.");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Page must be non-negative and size must be 1 to 100.");
         }
         return PageRequest.of(page, size);
     }
@@ -53,19 +54,32 @@ public class ProductService {
 
     public ProductResponse create(String sellerId, ProductRequest request) {
         Instant now = Instant.now();
-        var product = new Product(null, sellerId, request.name().strip(), request.description().strip(),
-                request.price(), CURRENCY, images.validate(sellerId, request.imageUrls()), now, now);
+        var product =
+                new Product(
+                        null,
+                        sellerId,
+                        request.name().strip(),
+                        request.description().strip(),
+                        request.price(),
+                        CURRENCY,
+                        request.quantity(),
+                        images.validate(sellerId, request.imageUrls()),
+                        now,
+                        now);
         return ProductResponse.from(products.insert(product));
     }
 
     public ProductResponse update(String id, String sellerId, ProductRequest request) {
-        var changes = Update.update("name", request.name().strip())
-                .set("description", request.description().strip())
-                .set("price", request.price())
-                .set("imageUrls", images.validate(sellerId, request.imageUrls()))
-                .set("updatedAt", Instant.now());
+        var changes =
+                Update.update("name", request.name().strip())
+                        .set("description", request.description().strip())
+                        .set("price", request.price())
+                        .set("quantity", request.quantity())
+                        .set("imageUrls", images.validate(sellerId, request.imageUrls()))
+                        .set("updatedAt", Instant.now());
         var options = FindAndModifyOptions.options().returnNew(true);
-        var updated = mongo.findAndModify(ownedProduct(id, sellerId), changes, options, Product.class);
+        var updated =
+                mongo.findAndModify(ownedProduct(id, sellerId), changes, options, Product.class);
         if (updated == null) {
             throw notFound();
         }

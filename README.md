@@ -43,10 +43,10 @@ curl -i -H "Authorization: Bearer $SELLER_TOKEN" 'http://localhost:8080/me/produ
 Sellers can create products with `POST /products`, replace them with `PUT /products/{id}` and delete them with `DELETE /products/{id}`. Send the seller's bearer token. Only the owner can edit or delete a product. Missing and unowned products return `404`.
 
 ```json
-{"name":"Ceramic vase","description":"Hand painted in Safi","price":240.50,"imageUrls":[]}
+{"name":"Ceramic vase","description":"Hand painted in Safi","price":240.50,"quantity":5,"imageUrls":[]}
 ```
 
-Prices are in MAD with up to two decimal places. Supply up to eight distinct relative URLs returned by Media Service for images owned by this seller. Omitting `imageUrls` on replacement clears the image list.
+Prices are in MAD with up to two decimal places. `quantity` is the required stock count, zero or more. Products saved before stock tracking report `0`. Supply up to eight distinct relative URLs returned by Media Service for images owned by this seller. Omitting `imageUrls` on replacement clears the image list.
 
 ## Profile
 
