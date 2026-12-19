@@ -19,17 +19,20 @@ public class RegistrationService {
     private final UserAccountRepository accounts;
     private final PasswordEncoder passwordEncoder;
 
-    public RegisteredAccount register(String email, String password, UserRole role) {
+    public RegisteredAccount register(String name, String email, String password, UserRole role) {
         if (PasswordPolicy.exceedsBcryptLimit(password)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must be at most 72 UTF-8 bytes.");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Password must be at most 72 UTF-8 bytes.");
         }
 
         String normalizedEmail = UserAccount.normalizeEmail(email);
         String passwordHash = passwordEncoder.encode(password);
-        UserAccount account = accounts.insert(new UserAccount(null, normalizedEmail, passwordHash, role, null));
-        return new RegisteredAccount(account.id(), account.email(), account.role());
+        UserAccount account =
+                accounts.insert(
+                        new UserAccount(
+                                null, name.strip(), normalizedEmail, passwordHash, role, null));
+        return new RegisteredAccount(account.id(), account.name(), account.email(), account.role());
     }
 
-    public record RegisteredAccount(String id, String email, UserRole role) {
-    }
+    public record RegisteredAccount(String id, String name, String email, UserRole role) {}
 }

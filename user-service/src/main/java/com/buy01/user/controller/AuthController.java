@@ -32,8 +32,14 @@ public class AuthController {
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     RegistrationResponse register(@Valid @RequestBody RegistrationRequest request) {
-        var account = registration.register(request.email(), request.password(), UserRole.valueOf(request.role()));
-        return new RegistrationResponse(account.id(), account.email(), account.role());
+        var account =
+                registration.register(
+                        request.name(),
+                        request.email(),
+                        request.password(),
+                        UserRole.valueOf(request.role()));
+        return new RegistrationResponse(
+                account.id(), account.name(), account.email(), account.role());
     }
 
     @PostMapping("/login")

@@ -47,7 +47,8 @@ public class ProfileService {
 
     private void requireSeller(String accountId) {
         if (findAccount(accountId).role() != UserRole.SELLER) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only sellers can manage avatars.");
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN, "Only sellers can manage avatars.");
         }
     }
 
@@ -66,7 +67,8 @@ public class ProfileService {
     }
 
     private ProfileResponse toProfile(UserAccount account) {
-        return new ProfileResponse(account.id(), account.email(), account.role(), account.avatarUrl());
+        return new ProfileResponse(
+                account.id(), account.name(), account.email(), account.role(), account.avatarUrl());
     }
 
     private ResponseStatusException accountNotFound() {

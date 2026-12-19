@@ -14,7 +14,7 @@
                 [alt]="preview() ? 'New photo preview' : 'Current profile photo'"
               />
             } @else {
-              <span aria-hidden="true">{{ account.email.charAt(0).toUpperCase() }}</span>
+              <span aria-hidden="true">{{ (account.name || account.email).charAt(0).toUpperCase() }}</span>
             }
           </div>
           @if (account.role === 'SELLER' && !removing()) {
@@ -64,6 +64,10 @@
         <section class="profile__details" aria-labelledby="account-title">
           <h2 id="account-title">Account details</h2>
           <dl class="profile__fields">
+            <div class="sm:col-span-2">
+              <dt>Name</dt>
+              <dd>{{ account.name || 'Not set' }}</dd>
+            </div>
             <div>
               <dt>Email address</dt>
               <dd>

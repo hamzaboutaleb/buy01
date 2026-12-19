@@ -8,6 +8,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   styleUrl: './credentials.css',
 })
 export class Credentials {
+  readonly nameControl = input<FormControl<string>>();
   readonly emailControl = input.required<FormControl<string>>();
   readonly passwordControl = input.required<FormControl<string>>();
   readonly registering = input(false);

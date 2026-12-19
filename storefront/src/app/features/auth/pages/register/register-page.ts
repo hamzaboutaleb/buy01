@@ -28,6 +28,7 @@ export class RegisterPage {
   protected readonly error = signal('');
   protected readonly form = this.builder.group({
     role: this.builder.control<AccountRole>('CLIENT'),
+    name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     password: [
       '',
@@ -67,7 +68,7 @@ export class RegisterPage {
     }
     this.error.set(
       status === 400
-        ? 'Check your email and password and try again.'
+        ? 'Check your details and try again.'
         : 'Registration is temporarily unavailable. Please try again later.',
     );
   }

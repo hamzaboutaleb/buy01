@@ -22,6 +22,14 @@ The key command records the current host UID and GID in the ignored `.env` file.
 
 The public catalog is available at `http://localhost:8080/products`. Register and login through the same Gateway at `http://localhost:8080/auth/register` and `http://localhost:8080/auth/login`.
 
+Registration requires a name of up to 100 characters, an email, a password, and a role of `CLIENT` or `SELLER`:
+
+```bash
+curl -X POST -H 'Content-Type: application/json' \
+  -d '{"name":"Amina Alaoui","email":"amina@example.com","password":"change-me-please","role":"SELLER"}' \
+  http://localhost:8080/auth/register
+```
+
 Stop the services and preserve MongoDB and MinIO data with:
 
 ```bash
@@ -50,7 +58,7 @@ Prices are in MAD with up to two decimal places. `quantity` is the required stoc
 
 ## Profile
 
-Use the access token from login as `TOKEN`. Both roles can read their profile and change their email. A successful request returns `id`, `email`, `role`, and `avatarUrl`. The avatar URL is null until the first upload.
+Use the access token from login as `TOKEN`. Both roles can read their profile and change their email. A successful request returns `id`, `name`, `email`, `role`, and `avatarUrl`. The name is null for accounts created before names were collected. The avatar URL is null until the first upload.
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/me
