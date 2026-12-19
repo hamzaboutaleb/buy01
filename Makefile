@@ -1,7 +1,11 @@
 HOST_UID ?= $(shell id -u)
 HOST_GID ?= $(shell id -g)
 
-.PHONY: keys up build down logs
+.PHONY: keys up build down logs format
+
+FORMATTER_VERSION := 2.0.0
+FORMATTER_SHA256 := c78feb48c549fa7114b7ea11db3b456808f7b371ffe84e6643a44dd2f9588639
+FORMATTER := $(HOME)/.cache/buy-01/google-java-format-$(FORMATTER_VERSION).jar
 
 keys:
 	@mkdir -p secrets
@@ -37,3 +41,14 @@ down:
 
 logs:
 	docker compose logs --follow
+
+$(FORMATTER):
+	@mkdir -p $(@D)
+	curl -fsSL -o $@.tmp https://repo1.maven.org/maven2/com/google/googlejavaformat/google-java-format/$(FORMATTER_VERSION)/google-java-format-$(FORMATTER_VERSION)-all-deps.jar
+	echo '$(FORMATTER_SHA256)  $@.tmp' | sha256sum --check --quiet
+	mv $@.tmp $@
+
+# Formats only Java files that are new or changed since the last commit.
+format: $(FORMATTER)
+	@{ git diff HEAD --name-only --diff-filter=d -- '*.java'; git ls-files --others --exclude-standard -- '*.java'; } | \
+		xargs -r java -jar $(FORMATTER) --aosp --skip-sorting-imports --replace

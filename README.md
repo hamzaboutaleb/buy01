@@ -36,6 +36,12 @@ Stop the services and preserve MongoDB and MinIO data with:
 make down
 ```
 
+Format new and changed Java files before committing (needs Java 21 or later on the host):
+
+```bash
+make format
+```
+
 The Gateway listens on localhost by default. Set `GATEWAY_BIND_ADDRESS=0.0.0.0` when the Gateway must accept connections from outside the host.
 
 ## Products
