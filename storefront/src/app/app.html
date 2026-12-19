@@ -1,1 +1,9 @@
 <router-outlet />
+<div role="alert">
+  @if (notice.message(); as message) {
+    <div class="notice">
+      <p>{{ message }}</p>
+      <button class="notice__dismiss" type="button" (click)="notice.dismiss()">Dismiss</button>
+    </div>
+  }
+</div>

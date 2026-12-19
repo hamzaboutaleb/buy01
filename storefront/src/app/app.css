@@ -1,0 +1,16 @@
+@reference "../styles.css";
+
+.notice {
+  @apply fixed inset-x-4 bottom-4 z-50 mx-auto flex items-center justify-between gap-4 rounded-xl py-2 pr-2 pl-4 text-sm text-white shadow-lg;
+  max-width: 440px;
+  background: #182d50;
+}
+
+.notice__dismiss {
+  @apply min-h-11 rounded-lg px-3 font-semibold hover:underline;
+}
+
+.notice__dismiss:focus-visible {
+  outline-color: white;
+  outline-offset: -2px;
+}

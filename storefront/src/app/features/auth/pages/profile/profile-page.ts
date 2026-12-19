@@ -110,9 +110,8 @@ export class ProfilePage {
   }
 
   private showPhotoError(status: number): void {
-    if (status === 403) {
-      this.error.set('Only sellers can change their profile photo.');
-    } else if (this.removing()) {
+    if (status === 403) return; // The interceptor already shows a notice.
+    if (this.removing()) {
       this.error.set('Could not remove your photo. Please try again.');
     } else if (status === 400 || status === 413) {
       this.error.set('Choose a valid JPEG or PNG up to 2 MB and 16 megapixels.');
