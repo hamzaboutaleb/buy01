@@ -3,10 +3,11 @@ import { RouterLink } from '@angular/router';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { CatalogService } from '../../../catalog/data-access/catalog.service';
 import { ProductList } from '../../../catalog/data-access/product-list';
+import { DeleteProduct } from '../../components/delete-product/delete-product';
 
 @Component({
   selector: 'app-seller-products-page',
-  imports: [MarketHeader, RouterLink],
+  imports: [DeleteProduct, MarketHeader, RouterLink],
   templateUrl: './seller-products-page.html',
   styleUrl: './seller-products-page.css',
 })

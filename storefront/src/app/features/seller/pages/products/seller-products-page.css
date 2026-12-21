@@ -58,10 +58,6 @@
   @apply size-full bg-white object-cover;
 }
 
-.inventory__info {
-  @apply min-w-0 flex-1 wrap-anywhere;
-}
-
 .inventory__name {
   @apply font-semibold;
 }
@@ -89,6 +85,7 @@
   @apply grid min-h-11 place-items-center px-3 hover:underline;
 }
 
+.inventory__delete,
 .inventory__stock--empty,
 .inventory__error {
   color: #a33022;
@@ -114,7 +111,7 @@
   @apply mx-auto mt-6 block disabled:opacity-60;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .inventory__numbers {
     @apply flex w-full items-center justify-between;
   }

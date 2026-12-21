@@ -15,7 +15,7 @@
               <img #photo [src]="url" alt="" loading="lazy" (error)="photo.hidden = true" />
             }
           </div>
-          <div class="inventory__info">
+          <div class="min-w-0 flex-1 wrap-anywhere">
             <h2 class="inventory__name">{{ item.name }}</h2>
             <p class="inventory__description">{{ item.description }}</p>
           </div>
@@ -31,6 +31,15 @@
               [attr.aria-label]="'Edit ' + item.name"
               >Edit</a
             >
+            <button
+              class="inventory__delete disabled:opacity-60"
+              type="button"
+              (click)="confirmation.open(item)"
+              [disabled]="list.loading()"
+              [attr.aria-label]="'Delete ' + item.name"
+            >
+              Delete
+            </button>
           </div>
         </li>
       }
@@ -52,4 +61,6 @@
       {{ list.loading() ? 'Loading products…' : list.failed() ? 'Try again' : 'Load more' }}
     </button>
   }
+
+  <app-delete-product #confirmation (deleted)="list.remove($event)" />
 </main>

@@ -1,6 +1,7 @@
 import { DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, finalize } from 'rxjs';
+import { pageSize } from './catalog.service';
 import { Product } from './product.model';
 
 type FetchPage = (page: number) => Observable<{ items: Product[]; hasNext: boolean }>;
@@ -17,6 +18,13 @@ export class ProductList {
 
   constructor(private readonly fetchPage: FetchPage) {
     this.loadMore();
+  }
+
+  remove(id: string): void {
+    this.products.update((products) => products.filter((product) => product.id !== id));
+    // Later products moved up one place, so the last page may hold one not loaded yet.
+    this.nextPage = Math.floor(this.products().length / pageSize);
+    if (!this.products().length) this.loadMore();
   }
 
   loadMore(): void {

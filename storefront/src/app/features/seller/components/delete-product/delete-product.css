@@ -1,0 +1,34 @@
+@reference "../../../../../styles.css";
+
+.confirmation {
+  @apply m-auto rounded-3xl bg-white p-6;
+  width: min(90%, 440px);
+  color: inherit;
+}
+
+.confirmation::backdrop {
+  background: #182d5080;
+}
+
+.confirmation__title {
+  @apply mb-2 text-xl font-semibold wrap-anywhere;
+}
+
+.confirmation__actions {
+  @apply mt-6 flex flex-wrap justify-end gap-3;
+}
+
+.confirmation__button {
+  @apply min-h-11 rounded-xl px-4 text-sm font-semibold disabled:opacity-60;
+  border: 1px solid #c6d4ed;
+}
+
+.confirmation__button--delete {
+  @apply border-transparent text-white;
+  background: #a33022;
+}
+
+.confirmation__error {
+  @apply mt-3 empty:hidden;
+  color: #a33022;
+}

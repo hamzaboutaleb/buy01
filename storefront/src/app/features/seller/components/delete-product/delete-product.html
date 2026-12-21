@@ -1,0 +1,18 @@
+<dialog #dialog class="confirmation" aria-labelledby="confirmation-title">
+  <h2 id="confirmation-title" class="confirmation__title">Delete “{{ product()?.name }}”?</h2>
+  <p>Buyers will no longer see it. You cannot undo this.</p>
+  <p class="confirmation__error" role="alert">{{ error() }}</p>
+  <div class="confirmation__actions">
+    <button type="button" class="confirmation__button" (click)="dialog.close()">
+      Keep product
+    </button>
+    <button
+      type="button"
+      class="confirmation__button confirmation__button--delete"
+      (click)="confirm()"
+      [disabled]="deleting()"
+    >
+      {{ deleting() ? 'Deleting…' : 'Delete product' }}
+    </button>
+  </div>
+</dialog>
