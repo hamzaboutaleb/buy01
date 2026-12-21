@@ -37,5 +37,12 @@ export const routes: Routes = [
         (m) => m.SellerProductsPage,
       ),
   },
+  {
+    path: 'seller/products/new',
+    title: 'Add a product | Souqna',
+    canActivate: [roleGuard('SELLER')],
+    loadComponent: () =>
+      import('./features/seller/pages/new-product/new-product-page').then((m) => m.NewProductPage),
+  },
   { path: '**', redirectTo: '' },
 ];

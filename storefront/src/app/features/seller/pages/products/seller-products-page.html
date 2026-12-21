@@ -1,6 +1,9 @@
 <app-market-header />
 <main class="inventory">
-  <h1 class="inventory__title">My products</h1>
+  <div class="inventory__heading">
+    <h1 class="inventory__title">My products</h1>
+    <a class="inventory__add" routerLink="/seller/products/new">Add product</a>
+  </div>
 
   @if (list.products().length) {
     <ul class="inventory__list">

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { map } from 'rxjs';
-import { Product } from './product.model';
+import { Product, ProductRequest } from './product.model';
 
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
@@ -13,6 +13,10 @@ export class CatalogService {
 
   getSellerProducts(page: number) {
     return this.getPage('/me/products', page);
+  }
+
+  createProduct(product: ProductRequest) {
+    return this.http.post<Product>('/products', product, { timeout: 10000 });
   }
 
   private getPage(url: string, page: number) {

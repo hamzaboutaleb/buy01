@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { CatalogService } from '../../../catalog/data-access/catalog.service';
 import { ProductList } from '../../../catalog/data-access/product-list';
 
 @Component({
   selector: 'app-seller-products-page',
-  imports: [MarketHeader],
+  imports: [MarketHeader, RouterLink],
   templateUrl: './seller-products-page.html',
   styleUrl: './seller-products-page.css',
 })
