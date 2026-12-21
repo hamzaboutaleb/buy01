@@ -1,4 +1,4 @@
-export type AccountRole = 'CLIENT' | 'SELLER';
+import { AccountRole } from '../../../core/session/session.service';
 
 export interface RegisterRequest {
   name: string;

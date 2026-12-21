@@ -9,6 +9,9 @@
       Souqna
     </a>
     @if (session.signedIn()) {
+      @if (session.role() === 'SELLER') {
+        <a routerLink="/seller/products">My products</a>
+      }
       @if (onProfile()) {
         <a routerLink="/">Products</a>
       } @else {

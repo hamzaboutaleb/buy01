@@ -8,8 +8,16 @@ export class CatalogService {
   private readonly http = inject(HttpClient);
 
   getProducts(page: number) {
+    return this.getPage('/products', page);
+  }
+
+  getSellerProducts(page: number) {
+    return this.getPage('/me/products', page);
+  }
+
+  private getPage(url: string, page: number) {
     return this.http
-      .get<Product[]>('/products', {
+      .get<Product[]>(url, {
         params: { page, size: 20 },
         observe: 'response',
         timeout: 10000,

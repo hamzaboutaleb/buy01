@@ -10,14 +10,14 @@
     <section aria-labelledby="products-title">
       <div class="catalog__heading">
         <h2 id="products-title">Products</h2>
-        @if (!products().length && !loading() && !failed()) {
+        @if (!list.products().length && !list.loading() && !list.failed()) {
           <span>Preview · Sample products</span>
         }
       </div>
 
-      @if (products().length) {
+      @if (list.products().length) {
         <ul class="catalog__grid">
-          @for (item of products(); track item.id) {
+          @for (item of list.products(); track item.id) {
             <li class="product min-w-0 wrap-anywhere">
               <div class="product__image grid place-items-center overflow-hidden bg-slate-100">
                 <span class="col-start-1 row-start-1 text-sm text-slate-600">No photo</span>
@@ -33,7 +33,7 @@
             </li>
           }
         </ul>
-      } @else if (!loading() && !failed()) {
+      } @else if (!list.loading() && !list.failed()) {
         <ul class="catalog__grid">
           @for (item of samples; track item.art) {
             <li class="product">
@@ -46,13 +46,13 @@
         </ul>
       }
 
-      @if (failed()) {
+      @if (list.failed()) {
         <p class="mt-5 text-center" role="alert">Could not load products. Please try again.</p>
       }
-      @if (hasNext()) {
+      @if (list.hasNext()) {
         <button type="button" class="catalog__register mx-auto mt-6 block disabled:opacity-60"
-          (click)="loadMore()" [disabled]="loading()">
-          {{ loading() ? 'Loading products…' : failed() ? 'Try again' : 'Load more' }}
+          (click)="list.loadMore()" [disabled]="list.loading()">
+          {{ list.loading() ? 'Loading products…' : list.failed() ? 'Try again' : 'Load more' }}
         </button>
       }
     </section>

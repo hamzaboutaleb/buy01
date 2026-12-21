@@ -1,0 +1,45 @@
+<app-market-header />
+<main class="inventory">
+  <h1 class="inventory__title">My products</h1>
+
+  @if (list.products().length) {
+    <ul class="inventory__list">
+      @for (item of list.products(); track item.id) {
+        <li class="inventory__item">
+          <div class="inventory__photo">
+            <span>No photo</span>
+            @if (item.imageUrls[0]; as url) {
+              <img #photo [src]="url" alt="" loading="lazy" (error)="photo.hidden = true" />
+            }
+          </div>
+          <div class="inventory__info">
+            <h2 class="inventory__name">{{ item.name }}</h2>
+            <p class="inventory__description">{{ item.description }}</p>
+          </div>
+          <div class="inventory__numbers">
+            <p class="inventory__price">{{ item.price }} {{ item.currency }}</p>
+            <p [class.inventory__stock--empty]="!item.quantity">
+              {{ item.quantity ? item.quantity + ' in stock' : 'Out of stock' }}
+            </p>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else if (!list.loading() && !list.failed()) {
+    <p class="inventory__empty">You have no products yet.</p>
+  }
+
+  @if (list.failed()) {
+    <p class="inventory__error" role="alert">Could not load your products. Please try again.</p>
+  }
+  @if (list.hasNext()) {
+    <button
+      type="button"
+      class="inventory__more"
+      (click)="list.loadMore()"
+      [disabled]="list.loading()"
+    >
+      {{ list.loading() ? 'Loading products…' : list.failed() ? 'Try again' : 'Load more' }}
+    </button>
+  }
+</main>

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/session/auth.guard';
+import { roleGuard } from './core/session/role.guard';
 
 export const routes: Routes = [
   {
@@ -26,6 +27,15 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/auth/pages/profile/profile-page').then((m) => m.ProfilePage),
+  },
+  {
+    path: 'seller/products',
+    title: 'My products | Souqna',
+    canActivate: [roleGuard('SELLER')],
+    loadComponent: () =>
+      import('./features/seller/pages/products/seller-products-page').then(
+        (m) => m.SellerProductsPage,
+      ),
   },
   { path: '**', redirectTo: '' },
 ];

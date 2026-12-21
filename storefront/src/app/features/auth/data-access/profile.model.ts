@@ -1,4 +1,4 @@
-import { AccountRole } from './register.model';
+import { AccountRole } from '../../../core/session/session.service';
 
 export interface Profile {
   id: string;

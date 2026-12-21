@@ -7,7 +7,7 @@ import { finalize } from 'rxjs';
 import { AuthLayout } from '../../components/auth-layout/auth-layout';
 import { Credentials } from '../../components/credentials/credentials';
 import { AuthService } from '../../data-access/auth.service';
-import { AccountRole } from '../../data-access/register.model';
+import { AccountRole } from '../../../../core/session/session.service';
 
 const passwordByteLimit: ValidatorFn = (control) =>
   new TextEncoder().encode(control.value).length > 72 ? { tooManyBytes: true } : null;
