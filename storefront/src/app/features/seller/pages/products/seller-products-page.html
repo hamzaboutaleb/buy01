@@ -25,6 +25,13 @@
               {{ item.quantity ? item.quantity + ' in stock' : 'Out of stock' }}
             </p>
           </div>
+          <div class="inventory__actions">
+            <a
+              [routerLink]="['/seller/products', item.id, 'edit']"
+              [attr.aria-label]="'Edit ' + item.name"
+              >Edit</a
+            >
+          </div>
         </li>
       }
     </ul>

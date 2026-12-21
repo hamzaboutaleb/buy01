@@ -73,5 +73,6 @@
 }
 
 .editor__cancel {
+  @apply font-semibold;
   color: var(--blue);
 }

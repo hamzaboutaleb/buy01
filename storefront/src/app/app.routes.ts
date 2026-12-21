@@ -42,7 +42,18 @@ export const routes: Routes = [
     title: 'Add a product | Souqna',
     canActivate: [roleGuard('SELLER')],
     loadComponent: () =>
-      import('./features/seller/pages/new-product/new-product-page').then((m) => m.NewProductPage),
+      import('./features/seller/pages/product-editor/product-editor-page').then(
+        (m) => m.ProductEditorPage,
+      ),
+  },
+  {
+    path: 'seller/products/:id/edit',
+    title: 'Edit product | Souqna',
+    canActivate: [roleGuard('SELLER')],
+    loadComponent: () =>
+      import('./features/seller/pages/product-editor/product-editor-page').then(
+        (m) => m.ProductEditorPage,
+      ),
   },
   { path: '**', redirectTo: '' },
 ];

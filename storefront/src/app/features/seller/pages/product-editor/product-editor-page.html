@@ -1,0 +1,122 @@
+@let name = form.controls.name;
+@let description = form.controls.description;
+@let price = form.controls.price;
+@let quantity = form.controls.quantity;
+<app-market-header />
+<main class="editor">
+  <h1 class="editor__title">{{ productId ? 'Edit product' : 'Add a product' }}</h1>
+  @if (ready()) {
+    <form class="editor__form" [formGroup]="form" (ngSubmit)="save()">
+      <div class="editor__field">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          class="editor__input"
+          type="text"
+          formControlName="name"
+          required
+          aria-describedby="name-error"
+          [attr.aria-invalid]="name.touched && name.invalid"
+        />
+        <span id="name-error" class="editor__error" aria-live="polite">
+          @if (name.touched && name.invalid) {
+            {{
+              name.hasError('maxlength') ? 'Use at most 120 characters.' : 'Enter a product name.'
+            }}
+          }
+        </span>
+      </div>
+
+      <div class="editor__field">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          class="editor__input"
+          rows="5"
+          formControlName="description"
+          required
+          aria-describedby="description-error"
+          [attr.aria-invalid]="description.touched && description.invalid"
+        ></textarea>
+        <span id="description-error" class="editor__error" aria-live="polite">
+          @if (description.touched && description.invalid) {
+            {{
+              description.hasError('maxlength')
+                ? 'Use at most 2000 characters.'
+                : 'Enter a description.'
+            }}
+          }
+        </span>
+      </div>
+
+      <div class="editor__row">
+        <div class="editor__field">
+          <label for="price">Price (MAD)</label>
+          <input
+            id="price"
+            class="editor__input"
+            type="number"
+            inputmode="decimal"
+            min="0.01"
+            step="0.01"
+            formControlName="price"
+            required
+            aria-describedby="price-error"
+            [attr.aria-invalid]="price.touched && price.invalid"
+          />
+          <span id="price-error" class="editor__error" aria-live="polite">
+            @if (price.touched && price.invalid) {
+              @if (price.hasError('required')) {
+                Enter a price.
+              } @else if (price.hasError('min')) {
+                The price must be greater than 0.
+              } @else {
+                Use up to 10 digits and 2 decimals.
+              }
+            }
+          </span>
+        </div>
+
+        <div class="editor__field">
+          <label for="quantity">Quantity in stock</label>
+          <input
+            id="quantity"
+            class="editor__input"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            step="1"
+            formControlName="quantity"
+            required
+            aria-describedby="quantity-error"
+            [attr.aria-invalid]="quantity.touched && quantity.invalid"
+          />
+          <span id="quantity-error" class="editor__error" aria-live="polite">
+            @if (quantity.touched && quantity.invalid) {
+              @if (quantity.hasError('required')) {
+                Enter a quantity.
+              } @else if (quantity.hasError('max')) {
+                This quantity is too large.
+              } @else {
+                Use a whole number, 0 or more.
+              }
+            }
+          </span>
+        </div>
+      </div>
+
+      <p class="editor__error" role="alert">{{ error() }}</p>
+      <div class="editor__actions">
+        <button class="editor__save" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : productId ? 'Save changes' : 'Add product' }}
+        </button>
+        <a class="editor__cancel" routerLink="/seller/products">Cancel</a>
+      </div>
+    </form>
+  } @else if (error()) {
+    <p class="editor__error" role="alert">{{ error() }}</p>
+    <a class="editor__cancel" routerLink="/seller/products">Back to my products</a>
+  } @else {
+    <p role="status">Loading product…</p>
+  }
+</main>

@@ -15,8 +15,18 @@ export class CatalogService {
     return this.getPage('/me/products', page);
   }
 
+  getProduct(id: string) {
+    return this.http.get<Product>(`/products/${encodeURIComponent(id)}`, { timeout: 10000 });
+  }
+
   createProduct(product: ProductRequest) {
     return this.http.post<Product>('/products', product, { timeout: 10000 });
+  }
+
+  updateProduct(id: string, product: ProductRequest) {
+    return this.http.put<Product>(`/products/${encodeURIComponent(id)}`, product, {
+      timeout: 10000,
+    });
   }
 
   private getPage(url: string, page: number) {

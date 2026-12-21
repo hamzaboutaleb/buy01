@@ -80,6 +80,15 @@
   color: var(--blue);
 }
 
+.inventory__actions {
+  @apply flex items-center text-sm font-semibold;
+  color: var(--blue);
+}
+
+.inventory__actions > * {
+  @apply grid min-h-11 place-items-center px-3 hover:underline;
+}
+
 .inventory__stock--empty,
 .inventory__error {
   color: #a33022;
