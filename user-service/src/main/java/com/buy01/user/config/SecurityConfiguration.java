@@ -46,21 +46,32 @@ class SecurityConfiguration {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
-        return http
-                .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(requests -> requests
-                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/me").permitAll()
-                        .requestMatchers(HttpMethod.PUT, "/me").permitAll()
-                        .requestMatchers(HttpMethod.DELETE, "/me/avatar").permitAll()
-                        .anyRequest().denyAll())
+        return http.csrf(AbstractHttpConfigurer::disable)
+                .sessionManagement(
+                        session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(requests ->
+                        requests.dispatcherTypeMatchers(DispatcherType.ERROR)
+                                .permitAll()
+                                .requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login")
+                                .permitAll()
+                                .requestMatchers(
+                                        HttpMethod.GET, "/actuator/health", "/actuator/health/**")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.GET, "/me")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.PUT, "/me")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.DELETE, "/me/avatar")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.GET, "/internal/images/usage")
+                                .permitAll()
+                                .anyRequest()
+                                .denyAll())
                 .build();
     }
 
-    private static <T> T readKey(Resource location, Converter<InputStream, T> converter) throws IOException {
+    private static <T> T readKey(Resource location, Converter<InputStream, T> converter)
+            throws IOException {
         try (var stream = location.getInputStream()) {
             return converter.convert(stream);
         }
@@ -69,7 +80,8 @@ class SecurityConfiguration {
     private static void validateKeyPair(RSAPublicKey publicKey, RSAPrivateKey privateKey) {
         var modulus = publicKey.getModulus();
         if (!modulus.equals(privateKey.getModulus()) || modulus.bitLength() < 2048) {
-            throw new IllegalArgumentException("JWT signing requires a matching RSA key pair of at least 2048 bits.");
+            throw new IllegalArgumentException(
+                    "JWT signing requires a matching RSA key pair of at least 2048 bits.");
         }
     }
 }

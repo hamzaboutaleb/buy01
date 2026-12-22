@@ -106,4 +106,4 @@ curl -i -X DELETE -H "Authorization: Bearer $SELLER_TOKEN" \
 
 Use `GET /me/images?page=0&size=20` to list the signed-in seller's images, newest first, including profile photos. Pagination works as in `GET /me/products`. Images uploaded before upload times were recorded come last.
 
-Downloads are public and support ETag revalidation. Cached copies can remain visible for five minutes after deletion. Successful deletion returns `204`. Invalid images return `400`, missing credentials on writes return `401`, and client writes return `403`. Missing images and attempts to delete another seller's image return `404`.
+Downloads are public and support ETag revalidation. Cached copies can remain visible for five minutes after deletion. Successful deletion returns `204`. An image still used by a product or as the profile photo returns `409` and is kept. If Product Service or User Service cannot be reached to check, deletion returns `503` and the image is kept. Invalid images return `400`, missing credentials on writes return `401`, and client writes return `403`. Missing images and attempts to delete another seller's image return `404`.

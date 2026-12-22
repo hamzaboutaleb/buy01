@@ -22,6 +22,7 @@ public class ImageService {
     private final ImageRepository images;
     private final ImageValidator validator;
     private final ImageStorage storage;
+    private final ImageUsage usage;
 
     public Image upload(String sellerId, MultipartFile file) {
         var bytes = validator.validate(file);
@@ -59,6 +60,7 @@ public class ImageService {
 
     public void delete(String id, String sellerId) {
         var image = images.findByIdAndSellerId(id, sellerId).orElseThrow(this::notFound);
+        usage.requireUnused(sellerId, image.url());
         storage.delete(image.id());
         images.delete(image);
     }

@@ -10,4 +10,6 @@ public interface ProductRepository extends MongoRepository<Product, String> {
     Slice<Product> findAllByOrderByCreatedAtDescIdDesc(Pageable pageable);
 
     Slice<Product> findBySellerIdOrderByCreatedAtDescIdDesc(String sellerId, Pageable pageable);
+
+    boolean existsBySellerIdAndImageUrlsContaining(String sellerId, String imageUrl);
 }
