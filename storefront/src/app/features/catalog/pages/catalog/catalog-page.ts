@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
+import { PagedList } from '../../../../shared/data-access/paged-list';
 import { CatalogService } from '../../data-access/catalog.service';
-import { ProductList } from '../../data-access/product-list';
 
 @Component({
   selector: 'app-catalog-page',
@@ -18,5 +18,5 @@ export class CatalogPage {
   ];
 
   private readonly catalog = inject(CatalogService);
-  protected readonly list = new ProductList((page) => this.catalog.getProducts(page));
+  protected readonly list = new PagedList((page) => this.catalog.getProducts(page));
 }

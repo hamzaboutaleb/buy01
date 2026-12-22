@@ -10,14 +10,14 @@
     <section aria-labelledby="products-title">
       <div class="catalog__heading">
         <h2 id="products-title">Products</h2>
-        @if (!list.products().length && !list.loading() && !list.failed()) {
+        @if (!list.items().length && !list.loading() && !list.failed()) {
           <span>Preview · Sample products</span>
         }
       </div>
 
-      @if (list.products().length) {
+      @if (list.items().length) {
         <ul class="catalog__grid">
-          @for (item of list.products(); track item.id) {
+          @for (item of list.items(); track item.id) {
             <li class="product min-w-0 wrap-anywhere">
               <div class="product__image grid place-items-center overflow-hidden bg-slate-100">
                 <span class="col-start-1 row-start-1 text-sm text-slate-600">No photo</span>

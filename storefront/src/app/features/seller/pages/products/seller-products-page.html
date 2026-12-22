@@ -8,9 +8,9 @@
     </div>
   </div>
 
-  @if (list.products().length) {
+  @if (list.items().length) {
     <ul class="inventory__list">
-      @for (item of list.products(); track item.id) {
+      @for (item of list.items(); track item.id) {
         <li class="inventory__item">
           <div class="inventory__photo">
             <span>No photo</span>
@@ -37,7 +37,7 @@
             <button
               class="inventory__delete disabled:opacity-60"
               type="button"
-              (click)="confirmation.open(item)"
+              (click)="askToDelete(item)"
               [disabled]="list.loading()"
               [attr.aria-label]="'Delete ' + item.name"
             >
@@ -65,5 +65,5 @@
     </button>
   }
 
-  <app-delete-product #confirmation (deleted)="list.remove($event)" />
+  <app-delete-dialog />
 </main>

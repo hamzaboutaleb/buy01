@@ -3,7 +3,17 @@
   <a class="library__back" routerLink="/seller/products">← My products</a>
   <div class="library__heading">
     <h1 class="library__title">My images</h1>
-    <button class="library__upload" type="button">Upload images</button>
+    <input
+      #picker
+      type="file"
+      accept="image/jpeg,image/png"
+      multiple
+      hidden
+      (change)="choose(picker)"
+    />
+    <button class="library__upload" type="button" (click)="picker.click()" [disabled]="uploading()">
+      {{ uploading() ? 'Uploading…' : 'Upload images' }}
+    </button>
   </div>
   <p class="library__hint">
     JPEG or PNG · Up to 2 MB each. Images used by a product or as your profile photo cannot be
@@ -11,7 +21,7 @@
   </p>
 
   <ul class="library__grid">
-    @for (image of images; track image.id) {
+    @for (image of list.items(); track image.id) {
       <li class="library__item">
         <img
           class="library__image"
@@ -20,8 +30,10 @@
           loading="lazy"
         />
         <button
-          class="library__delete"
+          class="library__delete disabled:opacity-60"
           type="button"
+          (click)="askToDelete(image)"
+          [disabled]="list.loading()"
           [attr.aria-label]="'Delete image ' + ($index + 1)"
         >
           Delete
@@ -29,6 +41,23 @@
       </li>
     }
   </ul>
+  @if (!list.items().length && !list.loading() && !list.failed()) {
+    <p class="library__empty">You have no images yet.</p>
+  }
 
-  <button class="library__more" type="button">Load more</button>
+  @if (list.failed()) {
+    <p class="library__error" role="alert">Could not load your images. Please try again.</p>
+  }
+  @if (list.hasNext()) {
+    <button
+      class="library__more"
+      type="button"
+      (click)="list.loadMore()"
+      [disabled]="list.loading()"
+    >
+      {{ list.loading() ? 'Loading images…' : list.failed() ? 'Try again' : 'Load more' }}
+    </button>
+  }
+
+  <app-delete-dialog />
 </main>
