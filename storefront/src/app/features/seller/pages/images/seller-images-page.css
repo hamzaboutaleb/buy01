@@ -1,0 +1,73 @@
+@reference "../../../../../styles.css";
+
+:host {
+  --blue: #214fbc;
+  display: block;
+  min-height: 100dvh;
+  background: #f5f8fc;
+  color: #182d50;
+}
+
+:focus-visible {
+  outline-color: var(--blue);
+}
+
+.library {
+  width: min(90%, 960px);
+  margin-inline: auto;
+  padding-block: clamp(28px, 5vw, 64px);
+}
+
+.library__back {
+  @apply text-sm font-semibold;
+  color: var(--blue);
+}
+
+.library__heading {
+  @apply mt-3 flex flex-wrap items-center justify-between gap-3;
+}
+
+.library__title {
+  font-size: clamp(30px, 5vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.library__hint {
+  @apply mt-2 mb-6 text-sm;
+  color: #546782;
+}
+
+.library__upload,
+.library__more {
+  @apply rounded-xl px-4 py-3 font-semibold text-white disabled:opacity-60;
+  background: var(--blue);
+}
+
+.library__upload:enabled:hover,
+.library__more:enabled:hover {
+  background: #173d99;
+}
+
+.library__more {
+  @apply mx-auto mt-6 block;
+}
+
+.library__grid {
+  @apply grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4;
+}
+
+.library__item {
+  @apply overflow-hidden rounded-2xl bg-white text-center;
+  border: 1px solid #dfe7f2;
+}
+
+.library__image {
+  @apply aspect-square w-full bg-slate-100 object-cover;
+}
+
+.library__delete {
+  @apply min-h-11 w-full text-sm font-semibold hover:underline;
+  color: #a33022;
+  outline-offset: -2px;
+}

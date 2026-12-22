@@ -2,7 +2,10 @@
 <main class="inventory">
   <div class="inventory__heading">
     <h1 class="inventory__title">My products</h1>
-    <a class="inventory__add" routerLink="/seller/products/new">Add product</a>
+    <div class="flex items-center gap-5 font-semibold">
+      <a routerLink="/seller/images">My images</a>
+      <a class="inventory__add" routerLink="/seller/products/new">Add product</a>
+    </div>
   </div>
 
   @if (list.products().length) {

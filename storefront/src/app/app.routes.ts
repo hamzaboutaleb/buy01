@@ -55,5 +55,12 @@ export const routes: Routes = [
         (m) => m.ProductEditorPage,
       ),
   },
+  {
+    path: 'seller/images',
+    title: 'My images | Souqna',
+    canActivate: [roleGuard('SELLER')],
+    loadComponent: () =>
+      import('./features/seller/pages/images/seller-images-page').then((m) => m.SellerImagesPage),
+  },
   { path: '**', redirectTo: '' },
 ];
