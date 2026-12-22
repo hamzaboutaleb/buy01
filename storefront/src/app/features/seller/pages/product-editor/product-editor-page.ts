@@ -8,6 +8,7 @@ import { NoticeService } from '../../../../core/notice/notice.service';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { CatalogService } from '../../../catalog/data-access/catalog.service';
 import { Product } from '../../../catalog/data-access/product.model';
+import { ProductPhotos } from '../../components/product-photos/product-photos';
 
 const notBlank = Validators.pattern(/\S/);
 const upToTwoDecimals = Validators.pattern(/^\d{1,10}(\.\d{1,2})?$/);
@@ -16,7 +17,7 @@ const maxQuantity = 2_147_483_647;
 
 @Component({
   selector: 'app-product-editor-page',
-  imports: [MarketHeader, ReactiveFormsModule, RouterLink],
+  imports: [MarketHeader, ProductPhotos, ReactiveFormsModule, RouterLink],
   templateUrl: './product-editor-page.html',
   styleUrl: './product-editor-page.css',
 })
@@ -28,7 +29,7 @@ export class ProductEditorPage {
 
   /** Null when adding a new product. */
   protected readonly productId = inject(ActivatedRoute).snapshot.paramMap.get('id');
-  private imageUrls: string[] = [];
+  protected readonly imageUrls = signal<string[]>([]);
 
   protected readonly ready = signal(!this.productId);
   protected readonly saving = signal(false);
@@ -78,7 +79,7 @@ export class ProductEditorPage {
   private fill(product: Product): void {
     const { name, description, price, quantity, imageUrls } = product;
     this.form.setValue({ name, description, price, quantity });
-    this.imageUrls = imageUrls;
+    this.imageUrls.set(imageUrls);
     this.ready.set(true);
   }
 
@@ -90,8 +91,7 @@ export class ProductEditorPage {
     if (this.form.invalid || price === null || quantity === null) return;
 
     this.saving.set(true);
-    // Saving replaces the whole product, so its current photos must be sent back.
-    const product = { name, description, price, quantity, imageUrls: this.imageUrls };
+    const product = { name, description, price, quantity, imageUrls: this.imageUrls() };
     const request = this.productId
       ? this.catalog.updateProduct(this.productId, product)
       : this.catalog.createProduct(product);
@@ -115,7 +115,7 @@ export class ProductEditorPage {
       status === 400
         ? 'Check the product details and try again.'
         : status === 404
-          ? 'This product no longer exists, or it belongs to another seller.'
+          ? 'This product or one of its photos is no longer available to you.'
           : 'Could not save the product. Please try again.',
     );
   }

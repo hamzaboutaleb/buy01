@@ -1,0 +1,39 @@
+@reference "../../../../../styles.css";
+
+.photos__label {
+  @apply text-sm font-medium;
+}
+
+.photos__hint {
+  @apply mt-1 text-sm;
+  color: #546782;
+}
+
+.photos__list {
+  @apply mt-3 grid grid-cols-2 gap-3 empty:hidden sm:grid-cols-4;
+}
+
+.photos__item {
+  @apply overflow-hidden rounded-xl text-center;
+  border: 1px solid #dfe7f2;
+}
+
+.photos__image {
+  @apply aspect-square w-full bg-slate-100 object-cover;
+}
+
+.photos__remove {
+  @apply min-h-11 w-full text-sm font-semibold hover:underline;
+  color: #a33022;
+  outline-offset: -2px;
+}
+
+.photos__add {
+  @apply mt-3 min-h-11 rounded-xl px-4 text-sm font-semibold disabled:opacity-60;
+  border: 1px solid #c6d4ed;
+  color: var(--blue);
+}
+
+.photos__add:enabled:hover {
+  background: #eef4ff;
+}

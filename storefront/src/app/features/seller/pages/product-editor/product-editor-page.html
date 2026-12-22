@@ -105,6 +105,8 @@
         </div>
       </div>
 
+      <app-product-photos [imageUrls]="imageUrls()" />
+
       <p class="editor__error" role="alert">{{ error() }}</p>
       <div class="editor__actions">
         <button class="editor__save" type="submit" [disabled]="saving()">
