@@ -30,6 +30,7 @@ export class ProductEditorPage {
   /** Null when adding a new product. */
   protected readonly productId = inject(ActivatedRoute).snapshot.paramMap.get('id');
   protected readonly imageUrls = signal<string[]>([]);
+  protected readonly uploading = signal(false);
 
   protected readonly ready = signal(!this.productId);
   protected readonly saving = signal(false);
@@ -84,7 +85,7 @@ export class ProductEditorPage {
   }
 
   protected save(): void {
-    if (this.saving()) return;
+    if (this.saving() || this.uploading()) return;
     this.error.set('');
     this.form.markAllAsTouched();
     const { name, description, price, quantity } = this.form.getRawValue();

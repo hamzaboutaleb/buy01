@@ -11,6 +11,7 @@
         <button
           class="photos__remove"
           type="button"
+          (click)="remove(url)"
           [attr.aria-label]="'Remove photo ' + ($index + 1)"
         >
           Remove
@@ -18,7 +19,17 @@
       </li>
     }
   </ul>
+  <input
+    #picker
+    type="file"
+    accept="image/jpeg,image/png"
+    multiple
+    hidden
+    (change)="choose(picker)"
+  />
   @if (imageUrls().length < maxPhotos) {
-    <button class="photos__add" type="button">Add photos</button>
+    <button class="photos__add" type="button" (click)="picker.click()" [disabled]="uploading()">
+      {{ uploading() ? 'Uploading…' : 'Add photos' }}
+    </button>
   }
 </div>
