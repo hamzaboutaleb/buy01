@@ -50,40 +50,54 @@ class SecurityConfiguration {
 
     @Bean
     SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
-        return http
-                .csrf(ServerHttpSecurity.CsrfSpec::disable)
-                .authorizeExchange(exchanges -> exchanges
-                        .pathMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
-                        .pathMatchers(HttpMethod.GET, "/products", "/products/{id}").permitAll()
-                        .pathMatchers(HttpMethod.GET, "/me/products").hasRole("SELLER")
-                        .pathMatchers(HttpMethod.POST, "/products").hasRole("SELLER")
-                        .pathMatchers(HttpMethod.PUT, "/products/{id}").hasRole("SELLER")
-                        .pathMatchers(HttpMethod.DELETE, "/products/{id}").hasRole("SELLER")
-                        .pathMatchers(HttpMethod.GET, "/media/images/{id}").permitAll()
-                        .pathMatchers(HttpMethod.POST, "/media/images").hasRole("SELLER")
-                        .pathMatchers(HttpMethod.DELETE, "/media/images/{id}").hasRole("SELLER")
-                        .pathMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
-                        .pathMatchers(HttpMethod.GET, "/me").authenticated()
-                        .pathMatchers(HttpMethod.PUT, "/me").authenticated()
-                        .pathMatchers(HttpMethod.DELETE, "/me/avatar").hasRole("SELLER")
-                        .anyExchange().denyAll())
-                .oauth2ResourceServer(server -> server.jwt(jwt ->
-                        jwt.jwtAuthenticationConverter(roleConverter())))
+        return http.csrf(ServerHttpSecurity.CsrfSpec::disable)
+                .authorizeExchange(exchanges ->
+                        exchanges
+                                .pathMatchers(HttpMethod.POST, "/auth/register", "/auth/login")
+                                .permitAll()
+                                .pathMatchers(HttpMethod.GET, "/products", "/products/{id}")
+                                .permitAll()
+                                .pathMatchers(HttpMethod.GET, "/me/products", "/me/images")
+                                .hasRole("SELLER")
+                                .pathMatchers(HttpMethod.POST, "/products")
+                                .hasRole("SELLER")
+                                .pathMatchers(HttpMethod.PUT, "/products/{id}")
+                                .hasRole("SELLER")
+                                .pathMatchers(HttpMethod.DELETE, "/products/{id}")
+                                .hasRole("SELLER")
+                                .pathMatchers(HttpMethod.GET, "/media/images/{id}")
+                                .permitAll()
+                                .pathMatchers(HttpMethod.POST, "/media/images")
+                                .hasRole("SELLER")
+                                .pathMatchers(HttpMethod.DELETE, "/media/images/{id}")
+                                .hasRole("SELLER")
+                                .pathMatchers(
+                                        HttpMethod.GET, "/actuator/health", "/actuator/health/**")
+                                .permitAll()
+                                .pathMatchers(HttpMethod.GET, "/me")
+                                .authenticated()
+                                .pathMatchers(HttpMethod.PUT, "/me")
+                                .authenticated()
+                                .pathMatchers(HttpMethod.DELETE, "/me/avatar")
+                                .hasRole("SELLER")
+                                .anyExchange()
+                                .denyAll())
+                .oauth2ResourceServer(server ->
+                        server.jwt(jwt -> jwt.jwtAuthenticationConverter(roleConverter())))
                 .build();
     }
 
     private ReactiveJwtAuthenticationConverter roleConverter() {
         var converter = new ReactiveJwtAuthenticationConverter();
         converter.setJwtGrantedAuthoritiesConverter(token ->
-                Flux.just(new SimpleGrantedAuthority("ROLE_" + token.getClaimAsString(ROLE_CLAIM))));
+                Flux.just(
+                        new SimpleGrantedAuthority("ROLE_" + token.getClaimAsString(ROLE_CLAIM))));
         return converter;
     }
 
     private OAuth2TokenValidator<Jwt> createJwtValidator() {
         return new DelegatingOAuth2TokenValidator<>(
-                validateIssuerAndTimestamps(),
-                validateAudience(),
-                validateRequiredClaims());
+                validateIssuerAndTimestamps(), validateAudience(), validateRequiredClaims());
     }
 
     private OAuth2TokenValidator<Jwt> validateIssuerAndTimestamps() {
@@ -96,9 +110,7 @@ class SecurityConfiguration {
 
     private OAuth2TokenValidator<Jwt> validateRequiredClaims() {
         return new DelegatingOAuth2TokenValidator<>(
-                validateExpirationClaim(),
-                validateSubjectClaim(),
-                validateRoleClaim());
+                validateExpirationClaim(), validateSubjectClaim(), validateRoleClaim());
     }
 
     private OAuth2TokenValidator<Jwt> validateExpirationClaim() {
@@ -117,7 +129,8 @@ class SecurityConfiguration {
         return readKey(location, RsaKeyConverters.x509());
     }
 
-    private static <T> T readKey(Resource location, Converter<InputStream, T> converter) throws IOException {
+    private static <T> T readKey(Resource location, Converter<InputStream, T> converter)
+            throws IOException {
         try (var stream = location.getInputStream()) {
             return converter.convert(stream);
         }

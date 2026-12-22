@@ -87,7 +87,7 @@ Sellers can remove their profile photo with `DELETE /me/avatar`. The response is
 
 ## Images
 
-`make up` creates `secrets/media-password` on first use. Media Service registers with Eureka on port 8083 and creates the private `buy01-images` bucket in MinIO. MongoDB stores the generated ID, seller ID, and content type. The local Compose setup shares MinIO administrator credentials with Media Service. For deployment, provision a dedicated bucket and limited credentials.
+`make up` creates `secrets/media-password` on first use. Media Service registers with Eureka on port 8083 and creates the private `buy01-images` bucket in MinIO. MongoDB stores the generated ID, seller ID, content type, and upload time. The local Compose setup shares MinIO administrator credentials with Media Service. For deployment, provision a dedicated bucket and limited credentials.
 
 Set `SELLER_TOKEN` to the access token from a seller login. Upload one JPEG or PNG using the multipart field `file`. The service checks the filename, declared MIME type, file signature, and decoded image. The limits are 2 MiB (2,097,152 bytes) and 16 million pixels.
 
@@ -103,5 +103,7 @@ curl -o downloaded.jpg "http://localhost:8080/media/images/$IMAGE_ID"
 curl -i -X DELETE -H "Authorization: Bearer $SELLER_TOKEN" \
   "http://localhost:8080/media/images/$IMAGE_ID"
 ```
+
+Use `GET /me/images?page=0&size=20` to list the signed-in seller's images, newest first, including profile photos. Pagination works as in `GET /me/products`. Images uploaded before upload times were recorded come last.
 
 Downloads are public and support ETag revalidation. Cached copies can remain visible for five minutes after deletion. Successful deletion returns `204`. Invalid images return `400`, missing credentials on writes return `401`, and client writes return `403`. Missing images and attempts to delete another seller's image return `404`.

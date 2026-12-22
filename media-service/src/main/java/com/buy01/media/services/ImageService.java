@@ -1,7 +1,10 @@
 package com.buy01.media.services;
 
+import java.time.Instant;
 import java.util.UUID;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Slice;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -22,7 +25,12 @@ public class ImageService {
 
     public Image upload(String sellerId, MultipartFile file) {
         var bytes = validator.validate(file);
-        var image = new Image(UUID.randomUUID().toString(), sellerId, file.getContentType());
+        var image =
+                new Image(
+                        UUID.randomUUID().toString(),
+                        sellerId,
+                        file.getContentType(),
+                        Instant.now());
         storage.upload(image, bytes);
         try {
             return images.insert(image);
@@ -30,6 +38,15 @@ public class ImageService {
             storage.delete(image.id());
             throw failure;
         }
+    }
+
+    public Slice<Image> findSellerPage(String sellerId, int page, int size) {
+        if (page < 0 || size < 1 || size > 100) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Page must be non-negative and size must be 1 to 100.");
+        }
+        return images.findBySellerIdOrderByCreatedAtDescIdDesc(
+                sellerId, PageRequest.of(page, size));
     }
 
     public Image find(String id) {
