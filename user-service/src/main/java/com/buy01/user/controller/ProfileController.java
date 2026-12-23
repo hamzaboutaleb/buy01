@@ -36,10 +36,10 @@ public class ProfileController {
     }
 
     @PutMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    ProfileResponse updateEmail(
+    ProfileResponse updateDetails(
             @RequestHeader(name = "X-User-Id", required = false) String userId,
             @Valid @RequestBody UpdateProfileRequest request) {
-        return profile.updateEmail(requireIdentity(userId), request.email());
+        return profile.updateDetails(requireIdentity(userId), request);
     }
 
     @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -50,13 +50,15 @@ public class ProfileController {
     }
 
     @DeleteMapping("/avatar")
-    ProfileResponse removeAvatar(@RequestHeader(name = "X-User-Id", required = false) String userId) {
+    ProfileResponse removeAvatar(
+            @RequestHeader(name = "X-User-Id", required = false) String userId) {
         return profile.removeAvatar(requireIdentity(userId));
     }
 
     private String requireIdentity(String userId) {
         if (!StringUtils.hasText(userId)) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authenticated user identity is required.");
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Authenticated user identity is required.");
         }
         return userId;
     }

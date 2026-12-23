@@ -1,6 +1,7 @@
 package com.buy01.user.services;
 
 import com.buy01.user.dto.ProfileResponse;
+import com.buy01.user.dto.UpdateProfileRequest;
 import com.buy01.user.model.UserAccount;
 import com.buy01.user.model.UserRole;
 import com.buy01.user.repository.UserAccountRepository;
@@ -30,8 +31,19 @@ public class ProfileService {
         return toProfile(findAccount(accountId));
     }
 
-    public ProfileResponse updateEmail(String accountId, String email) {
-        return updateProfile(accountId, Update.update("email", UserAccount.normalizeEmail(email)));
+    public ProfileResponse updateDetails(String accountId, UpdateProfileRequest request) {
+        if (request.name() == null && request.email() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Provide a name or an email.");
+        }
+        var changes = new Update();
+        if (request.name() != null) {
+            changes.set("name", request.name().strip());
+        }
+        if (request.email() != null) {
+            changes.set("email", UserAccount.normalizeEmail(request.email()));
+        }
+        return updateProfile(accountId, changes);
     }
 
     public ProfileResponse updateAvatar(String accountId, MultipartFile avatar) {

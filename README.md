@@ -64,17 +64,17 @@ Prices are in MAD with up to two decimal places. `quantity` is the required stoc
 
 ## Profile
 
-Use the access token from login as `TOKEN`. Both roles can read their profile and change their email. A successful request returns `id`, `name`, `email`, `role`, and `avatarUrl`. The name is null for accounts created before names were collected. The avatar URL is null until the first upload.
+Use the access token from login as `TOKEN`. Both roles can read their profile and change their name and email. A successful request returns `id`, `name`, `email`, `role`, and `avatarUrl`. The name is null for accounts created before names were collected. The avatar URL is null until the first upload.
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/me
 
 curl -X PUT -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
-  -d '{"email":"new@example.com"}' http://localhost:8080/me
+  -d '{"name":"Amina Alaoui","email":"new@example.com"}' http://localhost:8080/me
 ```
 
-An invalid email returns `400`. An email used by another account returns `409`. Use the updated email for subsequent logins.
+Send only the fields to change; the others keep their value. A blank name, an invalid email, or a request with neither returns `400`. An email used by another account returns `409`. Use the updated email for subsequent logins.
 
 Sellers can replace their avatar with a separate multipart request. The User Service checks the account role and forwards the image to Media Service. Client accounts receive `403`. Replacing an avatar keeps the previous image available at its original URL until the owner deletes it.
 

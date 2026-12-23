@@ -1,5 +1,8 @@
 package com.buy01.user.exception;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import com.buy01.user.controller.ProfileController;
 
 import org.springframework.dao.DataAccessResourceFailureException;
@@ -17,19 +20,34 @@ import org.springframework.web.server.ResponseStatusException;
 @RestControllerAdvice(assignableTypes = ProfileController.class)
 class ProfileExceptionHandler {
 
-    @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
-    ProblemDetail invalidEmail() {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "A valid email address is required.");
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ProblemDetail invalidFields(MethodArgumentNotValidException error) {
+        Map<String, String> fields = new LinkedHashMap<>();
+        error.getBindingResult()
+                .getFieldErrors()
+                .forEach(field -> fields.putIfAbsent(field.getField(), field.getDefaultMessage()));
+        var problem =
+                ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Invalid profile data.");
+        problem.setProperty("fields", fields);
+        return problem;
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ProblemDetail invalidBody() {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST, "A valid JSON request body is required.");
     }
 
     @ExceptionHandler(DuplicateKeyException.class)
     ProblemDetail duplicateEmail() {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Email is already registered.");
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, "Email is already registered.");
     }
 
     @ExceptionHandler({MultipartException.class, MissingServletRequestPartException.class})
     ProblemDetail invalidAvatar() {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Provide an avatar image up to 2 MB.");
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST, "Provide an avatar image up to 2 MB.");
     }
 
     @ExceptionHandler(ResponseStatusException.class)
@@ -39,6 +57,7 @@ class ProfileExceptionHandler {
 
     @ExceptionHandler(DataAccessResourceFailureException.class)
     ProblemDetail databaseUnavailable() {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, "Profile is temporarily unavailable.");
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE, "Profile is temporarily unavailable.");
     }
 }
