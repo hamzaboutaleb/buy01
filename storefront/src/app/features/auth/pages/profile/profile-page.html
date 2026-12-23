@@ -66,7 +66,7 @@
           <dl class="profile__fields">
             <div class="sm:col-span-2">
               <dt>Name</dt>
-              <dd>{{ account.name || 'Not set' }}</dd>
+              <dd><app-name-editor [name]="account.name" /></dd>
             </div>
             <div>
               <dt>Email address</dt>
@@ -79,6 +79,18 @@
               <dd>{{ account.role === 'SELLER' ? 'Seller' : 'Client' }}</dd>
             </div>
           </dl>
+        </section>
+        <section class="profile__details" aria-labelledby="delete-title">
+          <h2 id="delete-title">Delete account</h2>
+          <p class="profile__hint">
+            @if (account.role === 'SELLER') {
+              Your products and images will be deleted too.
+            }
+            You cannot undo this.
+          </p>
+          <button class="profile__button profile__button--remove mt-4" type="button">
+            Delete my account
+          </button>
         </section>
       </div>
     </article>

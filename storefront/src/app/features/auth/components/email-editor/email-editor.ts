@@ -9,7 +9,7 @@ import { ProfileService } from '../../data-access/profile.service';
   selector: 'app-email-editor',
   imports: [ReactiveFormsModule],
   templateUrl: './email-editor.html',
-  styleUrl: './email-editor.css',
+  styleUrl: '../field-editor.css',
 })
 export class EmailEditor {
   readonly email = input.required<string>();

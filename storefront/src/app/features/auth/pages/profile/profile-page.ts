@@ -4,12 +4,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { EmailEditor } from '../../components/email-editor/email-editor';
+import { NameEditor } from '../../components/name-editor/name-editor';
 import { Profile } from '../../data-access/profile.model';
 import { ProfileService } from '../../data-access/profile.service';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [MarketHeader, EmailEditor],
+  imports: [MarketHeader, EmailEditor, NameEditor],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css',
 })

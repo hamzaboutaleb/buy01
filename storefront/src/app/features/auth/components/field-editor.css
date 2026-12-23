@@ -1,51 +1,51 @@
-@reference "../../../../../styles.css";
+@reference "../../../../styles.css";
 
-.email-editor__summary,
-.email-editor__actions {
+.field-editor__summary,
+.field-editor__actions {
   @apply flex flex-wrap items-center gap-x-4 gap-y-1;
 }
 
-.email-editor__edit {
+.field-editor__edit {
   @apply text-sm font-semibold hover:underline;
   color: var(--blue);
 }
 
-.email-editor__input {
+.field-editor__input {
   @apply min-h-12 w-full rounded-xl border border-slate-300 px-3 font-normal;
 }
 
-.email-editor__input:focus-visible {
+.field-editor__input:focus-visible {
   outline-color: var(--blue);
   outline-offset: 1px;
 }
 
-.email-editor__input[aria-invalid='true'] {
+.field-editor__input[aria-invalid='true'] {
   border-color: #a33022;
 }
 
-.email-editor__feedback,
-.email-editor__status {
+.field-editor__feedback,
+.field-editor__status {
   @apply text-sm font-normal;
   color: #a33022;
 }
 
-.email-editor__status {
+.field-editor__status {
   color: #166534;
 }
 
-.email-editor__actions {
+.field-editor__actions {
   @apply mt-3 text-sm font-semibold;
 }
 
-.email-editor__save {
+.field-editor__save {
   @apply min-h-11 rounded-xl px-4 text-white;
   background: var(--blue);
 }
 
-.email-editor__save:enabled:hover {
+.field-editor__save:enabled:hover {
   background: #173d99;
 }
 
-.email-editor button:disabled {
+.field-editor button:disabled {
   opacity: 0.6;
 }

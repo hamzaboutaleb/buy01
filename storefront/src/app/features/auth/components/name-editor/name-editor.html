@@ -1,0 +1,24 @@
+@if (editing()) {
+  <form class="field-editor" [formGroup]="form">
+    <label for="profile-name" class="sr-only">Name</label>
+    <input
+      id="profile-name"
+      class="field-editor__input"
+      type="text"
+      autocomplete="name"
+      maxlength="100"
+      formControlName="name"
+    />
+    <div class="field-editor__actions">
+      <button type="submit" class="field-editor__save">Save name</button>
+      <button type="button" (click)="editing.set(false)">Cancel</button>
+    </div>
+  </form>
+} @else {
+  <div class="field-editor__summary">
+    <span>{{ name() || 'Not set' }}</span>
+    <button class="field-editor__edit" type="button" (click)="edit()">
+      {{ name() ? 'Edit name' : 'Add name' }}
+    </button>
+  </div>
+}

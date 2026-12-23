@@ -1,9 +1,9 @@
 @if (editing()) {
-  <form class="email-editor" [formGroup]="form" (ngSubmit)="save()">
+  <form class="field-editor" [formGroup]="form" (ngSubmit)="save()">
     <label for="profile-email" class="sr-only">Email address</label>
     <input
       id="profile-email"
-      class="email-editor__input"
+      class="field-editor__input"
       type="email"
       autocomplete="email"
       maxlength="254"
@@ -13,27 +13,27 @@
       aria-describedby="email-feedback"
       (input)="error.set('')"
     />
-    <div id="email-feedback" class="email-editor__feedback" role="alert">
+    <div id="email-feedback" class="field-editor__feedback" role="alert">
       @if (address.touched && address.invalid) {
         {{ address.hasError('duplicate') ? 'This email is already registered.' : 'Enter a valid email address.' }}
       } @else {
         {{ error() }}
       }
     </div>
-    <div class="email-editor__actions">
-      <button type="submit" class="email-editor__save" [disabled]="saving()">
+    <div class="field-editor__actions">
+      <button type="submit" class="field-editor__save" [disabled]="saving()">
         {{ saving() ? 'Saving…' : 'Save email' }}
       </button>
       <button type="button" (click)="editing.set(false)" [disabled]="saving()">Cancel</button>
     </div>
   </form>
 } @else {
-  <div class="email-editor__summary">
+  <div class="field-editor__summary">
     <span>{{ email() }}</span>
-    <button class="email-editor__edit" type="button" (click)="edit()">Edit email</button>
+    <button class="field-editor__edit" type="button" (click)="edit()">Edit email</button>
   </div>
 }
-<p class="email-editor__status" role="status">
+<p class="field-editor__status" role="status">
   @if (saved()) {
     Email updated. Use your new address next time you sign in.
   }
