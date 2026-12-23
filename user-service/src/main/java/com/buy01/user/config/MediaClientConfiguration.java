@@ -32,6 +32,11 @@ class MediaClientConfiguration {
     }
 
     @Bean
+    RestClient productRestClient(@LoadBalanced RestClient.Builder builder) {
+        return builder.clone().baseUrl("http://product-service").build();
+    }
+
+    @Bean
     RestClient mediaRestClient(@LoadBalanced RestClient.Builder builder) {
         return builder.build();
     }

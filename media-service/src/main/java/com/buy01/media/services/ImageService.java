@@ -61,6 +61,14 @@ public class ImageService {
     public void delete(String id, String sellerId) {
         var image = images.findByIdAndSellerId(id, sellerId).orElseThrow(this::notFound);
         usage.requireUnused(sellerId, image.url());
+        delete(image);
+    }
+
+    public void deleteAll(String sellerId) {
+        images.findBySellerId(sellerId).forEach(this::delete);
+    }
+
+    private void delete(Image image) {
         storage.delete(image.id());
         images.delete(image);
     }

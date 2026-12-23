@@ -26,6 +26,7 @@ public class ProfileService {
     private final UserAccountRepository accounts;
     private final MongoTemplate mongo;
     private final MediaClient media;
+    private final SellerContent sellerContent;
 
     public ProfileResponse getProfile(String accountId) {
         return toProfile(findAccount(accountId));
@@ -55,6 +56,13 @@ public class ProfileService {
     public ProfileResponse removeAvatar(String accountId) {
         requireSeller(accountId);
         return updateProfile(accountId, new Update().unset("avatarUrl"));
+    }
+
+    public void deleteAccount(String accountId) {
+        if (findAccount(accountId).role() == UserRole.SELLER) {
+            sellerContent.deleteAll(accountId);
+        }
+        accounts.deleteById(accountId);
     }
 
     private void requireSeller(String accountId) {

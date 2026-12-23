@@ -14,5 +14,7 @@ public interface ImageRepository extends MongoRepository<Image, String> {
 
     Slice<Image> findBySellerIdOrderByCreatedAtDescIdDesc(String sellerId, Pageable pageable);
 
+    List<Image> findBySellerId(String sellerId);
+
     long countBySellerIdAndIdIn(String sellerId, List<String> ids);
 }

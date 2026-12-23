@@ -61,7 +61,7 @@ class SecurityConfiguration {
                                 .permitAll()
                                 .requestMatchers(HttpMethod.PUT, "/me")
                                 .permitAll()
-                                .requestMatchers(HttpMethod.DELETE, "/me/avatar")
+                                .requestMatchers(HttpMethod.DELETE, "/me", "/me/avatar")
                                 .permitAll()
                                 .requestMatchers(HttpMethod.GET, "/internal/images/usage")
                                 .permitAll()

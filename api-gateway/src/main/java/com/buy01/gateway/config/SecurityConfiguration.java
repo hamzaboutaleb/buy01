@@ -78,6 +78,8 @@ class SecurityConfiguration {
                                 .authenticated()
                                 .pathMatchers(HttpMethod.PUT, "/me")
                                 .authenticated()
+                                .pathMatchers(HttpMethod.DELETE, "/me")
+                                .authenticated()
                                 .pathMatchers(HttpMethod.DELETE, "/me/avatar")
                                 .hasRole("SELLER")
                                 .anyExchange()

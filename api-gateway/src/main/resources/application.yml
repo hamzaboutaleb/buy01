@@ -43,7 +43,7 @@ spring:
               uri: lb://user-service
               predicates:
                 - Path=/me
-                - Method=GET,PUT
+                - Method=GET,PUT,DELETE
 
 eureka:
   client:

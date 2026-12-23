@@ -85,6 +85,8 @@ curl -X PUT -H "Authorization: Bearer $TOKEN" \
 
 Sellers can remove their profile photo with `DELETE /me/avatar`. The response is `200` with the updated profile and a null `avatarUrl`, even if no photo was set. The image stays accessible at its original public URL so existing product references still work.
 
+Both roles can delete their account with `DELETE /me`, which returns `204`. This cannot be undone. A seller's products and images are deleted first. If that fails, the response is `503`, the account is kept, and the request can be repeated. An access token issued before deletion stays valid until it expires, at most 15 minutes later.
+
 ## Images
 
 `make up` creates `secrets/media-password` on first use. Media Service registers with Eureka on port 8083 and creates the private `buy01-images` bucket in MinIO. MongoDB stores the generated ID, seller ID, content type, and upload time. The local Compose setup shares MinIO administrator credentials with Media Service. For deployment, provision a dedicated bucket and limited credentials.

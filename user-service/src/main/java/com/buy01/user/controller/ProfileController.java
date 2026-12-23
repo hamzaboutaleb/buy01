@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,6 +48,13 @@ public class ProfileController {
             @RequestHeader(name = "X-User-Id", required = false) String userId,
             @RequestPart("avatar") MultipartFile avatar) {
         return profile.updateAvatar(requireIdentity(userId), avatar);
+    }
+
+    @DeleteMapping
+    ResponseEntity<Void> deleteAccount(
+            @RequestHeader(name = "X-User-Id", required = false) String userId) {
+        profile.deleteAccount(requireIdentity(userId));
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/avatar")
