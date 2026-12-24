@@ -6,19 +6,13 @@ Buy 01 runs API Gateway, Discovery Service, User Service, Product Service, and M
 
 Requirements: Docker Compose, Make, and OpenSSL. Java and Node.js are not required on the host.
 
-Create the development RSA key pair with fixed names under `secrets/`:
-
-```bash
-make keys
-```
-
-Build and start the stack. Compose uses the `secrets/` key files by default.
+Build and start the stack:
 
 ```bash
 make up
 ```
 
-The key command records the current host UID and GID in the ignored `.env` file. User Service uses those IDs to read the private key, which stays mounted read-only. The `.env` and `secrets/` files are excluded from Git and Docker build contexts.
+The first run creates the RSA key pair and the storage password under `secrets/`. That folder is excluded from Git and Docker build contexts.
 
 Open `https://localhost`. `http://localhost` redirects there. Caddy serves the storefront, encrypts the traffic, and forwards API calls to the Gateway.
 
@@ -52,11 +46,13 @@ Stop the services and preserve MongoDB and MinIO data with:
 make down
 ```
 
-Format new and changed Java files before committing (needs Java 21 or later on the host):
+Remove everything the project created in Docker: containers, networks, images, and volumes. This deletes all accounts, products, and images permanently. Files under `secrets/` are kept.
 
 ```bash
-make format
+make clean
 ```
+
+Run `make re` to do the same and then build and start the stack again from empty.
 
 The Gateway port uses plain HTTP and listens on localhost only. Keep it that way on a public server, so that passwords and tokens always travel over HTTPS.
 
@@ -107,7 +103,7 @@ Both roles can delete their account with `DELETE /me`, which returns `204`. This
 
 ## Images
 
-`make up` creates `secrets/media-password` on first use. Media Service registers with Eureka on port 8083 and creates the private `buy01-images` bucket in MinIO. MongoDB stores the generated ID, seller ID, content type, and upload time. The local Compose setup shares MinIO administrator credentials with Media Service. For deployment, provision a dedicated bucket and limited credentials.
+Media Service registers with Eureka on port 8083 and creates the private `buy01-images` bucket in MinIO. MongoDB stores the generated ID, seller ID, content type, and upload time. The local Compose setup shares MinIO administrator credentials with Media Service. For deployment, provision a dedicated bucket and limited credentials.
 
 Set `SELLER_TOKEN` to the access token from a seller login. Upload one JPEG or PNG using the multipart field `file`. The service checks the filename, declared MIME type, file signature, and decoded image. The limits are 2 MiB (2,097,152 bytes) and 16 million pixels.
 

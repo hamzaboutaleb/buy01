@@ -58,6 +58,7 @@ services:
     restart: unless-stopped
     volumes:
       - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ ping: 1 }).ok === 1 ? 0 : 1)"]
       interval: 5s
@@ -190,6 +191,7 @@ networks:
 volumes:
   certificates:
   image-data:
+  mongodb-config:
   mongodb-data:
 
 secrets:
