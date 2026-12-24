@@ -1,0 +1,16 @@
+# Caddy redirects HTTP to HTTPS and manages the certificate by itself:
+# its own local one for localhost, a Let's Encrypt one for a public domain.
+{$SITE_ADDRESS:localhost} {
+	encode
+
+	@api path /auth/* /me /me/* /products /products/* /media/images /media/images/*
+	handle @api {
+		reverse_proxy api-gateway:8080
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

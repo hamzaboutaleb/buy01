@@ -1,10 +1,10 @@
 # Buy 01
 
-Buy 01 runs API Gateway, Discovery Service, User Service, Product Service, and Media Service. Docker Compose keeps the services, MongoDB, and MinIO on a private network. Only the Gateway port is published to the host.
+Buy 01 runs API Gateway, Discovery Service, User Service, Product Service, and Media Service behind an Angular storefront. Docker Compose keeps the services, MongoDB, and MinIO on a private network. Only the storefront and Gateway ports are published to the host.
 
-## Run the backend
+## Run the application
 
-Requirements: Docker Compose, Make, and OpenSSL. Java is not required on the host.
+Requirements: Docker Compose, Make, and OpenSSL. Java and Node.js are not required on the host.
 
 Create the development RSA key pair with fixed names under `secrets/`:
 
@@ -20,7 +20,23 @@ make up
 
 The key command records the current host UID and GID in the ignored `.env` file. User Service uses those IDs to read the private key, which stays mounted read-only. The `.env` and `secrets/` files are excluded from Git and Docker build contexts.
 
-The public catalog is available at `http://localhost:8080/products`. Register and login through the same Gateway at `http://localhost:8080/auth/register` and `http://localhost:8080/auth/login`.
+Open `https://localhost`. `http://localhost` redirects there. Caddy serves the storefront, encrypts the traffic, and forwards API calls to the Gateway.
+
+The local certificate comes from Caddy's own authority, so the browser shows a warning on the first visit. Accept it, or save the authority's certificate and import it in the browser:
+
+```bash
+docker compose cp storefront:/data/caddy/pki/authorities/local/root.crt buy01-root.crt
+```
+
+For a public server, point the domain at it, open ports 80 and 443, and start the stack with the domain. Caddy then gets and renews a Let's Encrypt certificate:
+
+```bash
+SITE_ADDRESS=shop.example.com WEB_BIND_ADDRESS=0.0.0.0 make up
+```
+
+If port 80 or 443 is taken, set `HTTP_PORT` and `HTTPS_PORT`, then open `https://localhost:<HTTPS_PORT>`. The HTTP redirect works only with the default ports.
+
+API tools can also use the Gateway directly over HTTP on this machine. The public catalog is available at `http://localhost:8080/products`. Register and login through the same Gateway at `http://localhost:8080/auth/register` and `http://localhost:8080/auth/login`.
 
 Registration requires a name of up to 100 characters, an email, a password, and a role of `CLIENT` or `SELLER`:
 
@@ -42,7 +58,7 @@ Format new and changed Java files before committing (needs Java 21 or later on t
 make format
 ```
 
-The Gateway listens on localhost by default. Set `GATEWAY_BIND_ADDRESS=0.0.0.0` when the Gateway must accept connections from outside the host.
+The Gateway port uses plain HTTP and listens on localhost only. Keep it that way on a public server, so that passwords and tokens always travel over HTTPS.
 
 Browsers may call the Gateway only from the websites listed in `CORS_ALLOWED_ORIGINS`, separated by commas. The default is the Angular development server, `http://localhost:4200`.
 
