@@ -10,8 +10,17 @@ export class ProfileService {
     return this.http.get<Profile>('/me', { timeout: 10000 });
   }
 
+  updateName(name: string) {
+    return this.http.put<Profile>('/me', { name }, { timeout: 10000 });
+  }
+
   updateEmail(email: string) {
     return this.http.put<Profile>('/me', { email }, { timeout: 10000 });
+  }
+
+  deleteAccount() {
+    // A seller's products and images are deleted first, which can take a while.
+    return this.http.delete<void>('/me', { timeout: 45000 });
   }
 
   removeAvatar() {

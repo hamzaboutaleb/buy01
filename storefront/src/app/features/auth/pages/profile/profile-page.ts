@@ -1,7 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { SessionService } from '../../../../core/session/session.service';
+import { DeleteDialog } from '../../../../shared/components/delete-dialog/delete-dialog';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { EmailEditor } from '../../components/email-editor/email-editor';
 import { NameEditor } from '../../components/name-editor/name-editor';
@@ -10,13 +13,16 @@ import { ProfileService } from '../../data-access/profile.service';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [MarketHeader, EmailEditor, NameEditor],
+  imports: [DeleteDialog, MarketHeader, EmailEditor, NameEditor],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.css',
 })
 export class ProfilePage {
   private readonly profiles = inject(ProfileService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly session = inject(SessionService);
+  private readonly router = inject(Router);
+  private readonly deleteDialog = viewChild.required(DeleteDialog);
   private selectedFile?: File;
 
   protected readonly profile = signal<Profile | null>(null);
@@ -40,8 +46,24 @@ export class ProfilePage {
     });
   }
 
-  protected emailUpdated(email: string): void {
-    this.profile.update((account) => account && { ...account, email });
+  protected applyChange(change: Partial<Profile>): void {
+    this.profile.update((account) => account && { ...account, ...change });
+  }
+
+  protected askToDelete({ role }: Profile): void {
+    this.deleteDialog().open({
+      title: 'Delete your account?',
+      details:
+        role === 'SELLER'
+          ? 'Your products and images will be deleted too. You cannot undo this.'
+          : 'You cannot undo this.',
+      request: this.profiles.deleteAccount(),
+      success: 'Account deleted.',
+      onDeleted: () => {
+        this.session.clear();
+        void this.router.navigateByUrl('/', { replaceUrl: true });
+      },
+    });
   }
 
   protected choosePhoto(input: HTMLInputElement): void {
@@ -102,7 +124,7 @@ export class ProfilePage {
       finalize(() => this.saving.set(false)),
     ).subscribe({
       next: ({ avatarUrl }) => {
-        this.profile.update((account) => account && { ...account, avatarUrl });
+        this.applyChange({ avatarUrl });
         this.message.set(this.removing() ? 'Profile photo removed.' : 'Profile photo saved.');
         this.discard();
       },

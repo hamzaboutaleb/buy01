@@ -2,9 +2,9 @@ import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
+import { DeleteDialog } from '../../../../shared/components/delete-dialog/delete-dialog';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { PagedList } from '../../../../shared/data-access/paged-list';
-import { DeleteDialog } from '../../components/delete-dialog/delete-dialog';
 import { ImageService, UploadedImage } from '../../data-access/image.service';
 
 @Component({

@@ -1,5 +1,5 @@
 @if (editing()) {
-  <form class="field-editor" [formGroup]="form">
+  <form class="field-editor" [formGroup]="form" (ngSubmit)="save()">
     <label for="profile-name" class="sr-only">Name</label>
     <input
       id="profile-name"
@@ -8,10 +8,23 @@
       autocomplete="name"
       maxlength="100"
       formControlName="name"
+      [readOnly]="saving()"
+      [attr.aria-invalid]="fullName.touched && fullName.invalid"
+      aria-describedby="name-feedback"
+      (input)="error.set('')"
     />
+    <div id="name-feedback" class="field-editor__feedback" role="alert">
+      @if (fullName.touched && fullName.invalid) {
+        Enter a name up to 100 characters.
+      } @else {
+        {{ error() }}
+      }
+    </div>
     <div class="field-editor__actions">
-      <button type="submit" class="field-editor__save">Save name</button>
-      <button type="button" (click)="editing.set(false)">Cancel</button>
+      <button type="submit" class="field-editor__save" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : 'Save name' }}
+      </button>
+      <button type="button" (click)="editing.set(false)" [disabled]="saving()">Cancel</button>
     </div>
   </form>
 } @else {
@@ -22,3 +35,8 @@
     </button>
   </div>
 }
+<p class="field-editor__status" role="status">
+  @if (saved()) {
+    Name updated.
+  }
+</p>

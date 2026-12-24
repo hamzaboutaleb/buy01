@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, finalize } from 'rxjs';
-import { NoticeService } from '../../../../core/notice/notice.service';
+import { NoticeService } from '../../../core/notice/notice.service';
 
 export interface Deletion {
   title: string;

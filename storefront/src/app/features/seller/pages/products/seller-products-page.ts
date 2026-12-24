@@ -1,10 +1,10 @@
 import { Component, inject, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DeleteDialog } from '../../../../shared/components/delete-dialog/delete-dialog';
 import { MarketHeader } from '../../../../shared/components/market-header/market-header';
 import { PagedList } from '../../../../shared/data-access/paged-list';
 import { CatalogService } from '../../../catalog/data-access/catalog.service';
 import { Product } from '../../../catalog/data-access/product.model';
-import { DeleteDialog } from '../../components/delete-dialog/delete-dialog';
 
 @Component({
   selector: 'app-seller-products-page',
