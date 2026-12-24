@@ -1,5 +1,7 @@
 server:
   port: 8081
+  tomcat:
+    max-swallow-size: 10MB
 
 spring:
   application:
@@ -8,6 +10,8 @@ spring:
     multipart:
       max-file-size: 2MB
       max-request-size: 3MB
+      # Checks the size inside ProfileController, so its exception handler can answer.
+      resolve-lazily: true
   mongodb:
     uri: "${MONGODB_URI:mongodb://127.0.0.1:${MONGO_PORT:27017}/buy01_users?serverSelectionTimeoutMS=2000}"
   data:
