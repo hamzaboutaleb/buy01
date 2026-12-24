@@ -44,6 +44,8 @@ make format
 
 The Gateway listens on localhost by default. Set `GATEWAY_BIND_ADDRESS=0.0.0.0` when the Gateway must accept connections from outside the host.
 
+Browsers may call the Gateway only from the websites listed in `CORS_ALLOWED_ORIGINS`, separated by commas. The default is the Angular development server, `http://localhost:4200`.
+
 ## Products
 
 Anyone can read `GET /products/{id}` and `GET /products?page=0&size=20`. Pages start at zero and default to 20 items. The maximum size is 100. The response is an array ordered newest first, with product ID breaking ties. Check the `X-Has-Next` response header before requesting another page.
